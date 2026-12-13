@@ -110,9 +110,182 @@ footer a{display:inline-block;margin-left:10px}
   .pricing-intro{margin-top:0}
   .plan-description{min-height:0}
 }
+/* Public product tour and onboarding */
+body[data-view="landing"],body[data-view="onboarding"]{
+  --paper:#101113;--white:#191b1f;--ink:#f4f3f0;--muted:#a9aab0;
+  --line:#303239;--accent:#c5f2df;--teal:#8ce5c0;
+  background:var(--paper);
+}
+#public-header{display:none}
+body[data-view="landing"] #public-header{
+  display:flex;position:sticky;z-index:10;top:0;max-width:none;min-height:62px;
+  padding:10px max(24px,calc((100% - 1280px)/2));background:#101113eb;
+  backdrop-filter:blur(18px);border-color:#25262b;
+}
+body[data-view="landing"] #app-header,body[data-view="landing"] #app-footer,
+body[data-view="onboarding"] #app-header,body[data-view="onboarding"] #app-footer{display:none}
+body:is([data-view="landing"],[data-view="onboarding"]) #screen{max-width:none;padding:0;min-height:100svh}
+.site-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.site-brand .logo{font-size:28px;gap:0}
+.site-brand .logo small{color:#a9aab0;margin-left:7px}
+.public-nav{display:flex;align-items:center;gap:clamp(10px,2vw,26px)}
+.public-nav a:not(.site-button){color:#b3b4bb;font-size:14px;text-decoration:none}
+.public-nav a:hover{color:#fff}
+.site-button,.site-secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;
+  border-radius:10px;border:1px solid transparent;text-decoration:none;font-size:14px;font-weight:700;line-height:1.4;
+}
+.site-button{background:#c5f2df;color:#14231c}
+.site-button:hover{background:#dbfaeb}
+.site-secondary{background:#1c1e23;color:#f4f3f0;border-color:#383a42}
+.site-secondary:hover{background:#26282f}
+.site-wrap{width:min(1280px,calc(100% - 72px));margin-inline:auto}
+.site-section{padding-block:clamp(65px,9vw,132px);scroll-margin-top:64px}
+.site-opening{position:relative;overflow:hidden;padding-top:clamp(53px,8vw,111px);padding-bottom:25px}
+.site-opening::before{
+  content:"";position:absolute;inset:28% 0 0;pointer-events:none;
+  background:repeating-linear-gradient(125deg,transparent 0 31px,#c5f2df0d 32px 33px);
+  mask-image:radial-gradient(ellipse at 65% 63%,black 0%,transparent 73%);
+}
+.site-opening .site-wrap{position:relative}
+.site-intro{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(245px,.63fr);align-items:end;gap:32px;margin:0 0 clamp(27px,5vw,56px)}
+.site-intro h1,.site-heading h2,.site-close h2{font-weight:550;line-height:1.02;letter-spacing:-.065em;margin:0;text-wrap:balance}
+.site-intro h1{font-size:clamp(50px,7vw,103px)}
+.site-intro h1 span{color:#c5f2df}
+.site-intro p,.site-heading p{color:#b0b1b8;font-size:clamp(16px,1.6vw,22px);line-height:1.53;margin:0}
+.site-intro .actions{margin-top:22px}
+.demo-frame{background:#17191d;border:1px solid #383b43;border-radius:16px;overflow:hidden;box-shadow:0 26px 95px #0008}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 17px;border-bottom:1px solid #383b43;color:#babdc5;font-size:13px}
+.demo-title{display:flex;align-items:center;gap:10px;color:#f4f3f0}
+.demo-logo{display:grid;place-items:center;width:28px;height:28px;background:#c5f2df;color:#14231c;border-radius:7px;font-size:17px;font-weight:800}
+.demo-controls{display:flex;gap:4px;flex-wrap:wrap}
+.demo-controls button,.cadence button{
+  border:1px solid transparent;background:transparent;color:#b8bbc4;border-radius:7px;padding:6px 10px;font-size:13px
+}
+.demo-controls button[aria-pressed="true"],.cadence button[aria-pressed="true"]{background:#2c3434;color:#d8f7eb;border-color:#465a52}
+.demo-controls button:hover,.cadence button:hover{color:#fff}
+.demo-layout{display:grid;grid-template-columns:minmax(110px,.65fr) minmax(0,3fr);min-height:390px}
+.demo-side{background:#16181c;border-right:1px solid #31343b;padding:20px 14px;color:#a7a9b3;font-size:13px}
+.demo-side b,.demo-side span{display:block;padding:8px 9px;border-radius:7px}
+.demo-side b{margin-bottom:9px;color:#f4f3f0}
+.demo-side .selected{background:#252832;color:#fff}
+.demo-main{padding:clamp(15px,3vw,34px);min-width:0}
+.demo-main h3{font-size:clamp(23px,3vw,36px);font-weight:600;margin-bottom:15px}
+.demo-sub{color:#aeb1bb;margin:0 0 7px;font-size:14px}
+.demo-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 13px}
+.demo-phases span{background:#22252c;border-top:3px solid #535764;padding:9px 8px;color:#e7e8ef;border-radius:5px;font-size:13px;overflow-wrap:anywhere}
+.demo-phases span:nth-child(3){border-color:#9ce1c4;background:#253932;color:#daf6e9}
+.demo-columns{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+.demo-panel{border:1px solid #383b43;border-radius:10px;background:#1b1d22;padding:14px;min-width:0}
+.demo-panel>strong{display:block;margin-bottom:8px}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #343740;padding:8px 0;font-size:14px}
+.demo-chip{font-size:12px;color:#bbf0d9;border-radius:6px;background:#263a32;padding:3px 6px;white-space:nowrap}
+.demo-note{padding:10px 12px;border-radius:8px;background:#2a2d37;font-size:14px;color:#eeedf4;margin:8px 0 0}
+.demo-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#aaaeb8;font-size:14px;padding-top:16px}
+.demo-caption a{color:#c5f2df}
+.site-heading{display:grid;grid-template-columns:1fr minmax(265px,.72fr);gap:25px;align-items:end;margin-bottom:32px}
+.site-heading h2,.site-close h2{font-size:clamp(36px,5vw,68px)}
+.feature-matrix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.feature-panel{display:flex;flex-direction:column;overflow:hidden;min-width:0;background:#181a1e;border:1px solid #2e3138;border-radius:13px}
+.feature-panel.wide{grid-column:span 7}.feature-panel.short{grid-column:span 5}.feature-panel.third{grid-column:span 4}
+.feature-visual{min-height:176px;padding:19px;background:linear-gradient(135deg,#22262b,#191c22);display:grid;align-content:center;overflow:hidden}
+.feature-caption{padding:16px 18px 20px;border-top:1px solid #303239}
+.feature-caption h3{font-weight:650;margin:0 0 4px}
+.feature-caption p{color:#b1b3bd;margin:0;font-size:14px}
+.calendar-mini,.board-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.calendar-mini>div,.board-mini>div{padding:8px;border:1px solid #414650;border-radius:7px;background:#20242c;color:#e5e8f0;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.board-mini small,.calendar-mini small{display:block;color:#b5bdcc;margin-bottom:6px}
+.calendar-mini span,.board-mini span{display:block;border-radius:4px;padding:6px;background:#303448;margin-top:5px}
+.calendar-mini div:nth-child(2) span{background:#284238}.calendar-mini div:nth-child(3) span{background:#573a36}
+.tools-mini{display:flex;flex-wrap:wrap;gap:8px}.tools-mini span{background:#282c35;border:1px solid #424650;padding:9px 11px;border-radius:8px;font-size:14px}
+.chart-mini{display:flex;gap:7px;height:87px;align-items:end;border-bottom:1px solid #556657;margin-top:9px}
+.chart-mini span{flex:1;background:linear-gradient(#8bc9ad,#2f5043);height:var(--bar);border-radius:3px 3px 0 0}
+.room-tour{display:grid;grid-template-columns:minmax(140px,.5fr) minmax(0,2fr);gap:26px}
+.tour-nav{position:sticky;top:91px;align-self:start;display:grid;gap:6px;border-left:1px solid #434851;padding-left:10px}
+.tour-nav a{padding:8px 10px;text-decoration:none;color:#b4b8c4;border-radius:7px;font-size:14px}
+.tour-nav a[aria-current="true"]{color:#ddfaed;background:#283631}
+.tour-scenes{display:grid;gap:12px}
+.tour-scene{scroll-margin-top:85px}
+.tour-scene .feature-caption{order:-1;border-top:0;border-bottom:1px solid #303239}
+.tour-scene .feature-visual{min-height:210px}
+.mood-samples{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.mood-samples span{display:grid;align-items:end;min-height:100px;border-radius:7px;padding:9px;color:#151c1b;font-weight:750;font-size:14px;background:#b4dcca}
+.mood-samples span:nth-child(2){background:repeating-linear-gradient(125deg,#ead0ff 0 14px,#bc9ada 15px 29px)}
+.mood-samples span:nth-child(3){background:#f1c3aa}
+.detail-table{width:100%;border-collapse:collapse;font-size:14px}
+.detail-table th,.detail-table td{text-align:left;padding:12px;border-bottom:1px solid #373a42}
+.detail-table th{font-weight:650}
+.detail-table tbody th{color:#b8bac2}
+.compare-scroll{overflow:auto;border:1px solid #34383f;border-radius:12px;margin-top:18px}
+.compare-scroll table{min-width:540px}
+body[data-view="landing"] .plans .plan{background:#191b1f}
+body[data-view="landing"] .plans .featured{background:#202b28;border-color:#739487}
+body[data-view="landing"] .plan .primary{background:#c5f2df;border-color:#c5f2df;color:#14231c}
+.cadence{display:flex;gap:4px;background:#191c21;border:1px solid #3c4149;padding:4px;border-radius:9px;width:max-content}
+.site-faq{max-width:820px;margin:auto}
+.site-faq .site-heading{display:block;margin-bottom:25px}
+.site-faq details{border:1px solid #353840;border-radius:10px;padding:14px 17px;margin:8px 0}
+.site-faq summary{cursor:pointer;font-weight:600}
+.site-faq p{color:#b0b3bd;margin:9px 0 0}
+.site-close{padding:clamp(55px,9vw,130px) clamp(22px,5vw,66px);border:1px solid #405349;border-radius:18px;background:radial-gradient(ellipse at 75% 115%,#364c42,#1b2521 56%,#191c20)}
+.site-close h2{margin-bottom:22px}
+.site-footer{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid #31343a;padding:29px 0 40px;color:#acafb7;font-size:14px}
+.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}.site-footer a{margin:0}
+.setup-layout{min-height:100svh;display:grid;grid-template-columns:minmax(360px,.95fr) minmax(0,1.05fr)}
+.setup-main{display:grid;grid-template-rows:auto 1fr auto;gap:20px;padding:clamp(20px,4vw,50px);min-width:0}
+.setup-back{color:#acaeb7;background:none;border:0;padding:4px 0;justify-self:start}
+.setup-copy{align-self:center;width:min(100%,440px);margin:auto}
+.setup-copy h1{font-size:clamp(30px,4vw,47px);line-height:1.05;font-weight:570;margin:0 0 12px;letter-spacing:-.055em}
+.setup-copy p{color:#b4b6c0}
+.setup-copy label{font-size:14px}
+.setup-copy input:not([type=checkbox]),.setup-copy select{
+  padding:10px;border:1px solid #41454e;background:#202329;color:#f6f5f0;border-radius:8px;min-width:0;width:100%;
+}
+.setup-copy input[type=checkbox]{width:auto}
+.setup-copy .site-button,.setup-copy .site-secondary{width:100%}
+.setup-stepper{display:flex;align-items:center;gap:8px;color:#b3b6c0;font-size:13px}
+.setup-dots{display:flex;gap:5px}.setup-dots span{width:8px;height:8px;border-radius:5px;background:#63666d}.setup-dots .now{width:23px;background:#c5f2df}
+.setup-preview{position:relative;display:grid;align-content:center;overflow:hidden;padding:35px;background:#171e1c;background-image:repeating-linear-gradient(125deg,transparent 0 30px,#a9e6cc14 31px 32px)}
+.setup-preview .demo-frame{transform:rotate(-2deg);min-width:490px}
+.setup-preview .demo-layout{min-height:unset}
+.setup-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.setup-options{display:grid;gap:7px}.setup-options label{display:flex;align-items:center;gap:8px;border:1px solid #41454e;background:#1b1e23;padding:9px;border-radius:8px}
+.setup-note{font-size:13px;min-height:1.5em;margin:0}
+.setup-copy .setup-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#b4b6c0;font-size:13px}
+.setup-divider::before,.setup-divider::after{content:"";flex:1;height:1px;background:#41454e}
+@media(max-width:850px){
+  .site-intro,.site-heading{grid-template-columns:1fr;gap:15px}
+  .site-intro h1{font-size:clamp(46px,9vw,80px)}
+  .site-wrap{width:calc(100% - 38px)}
+  .setup-layout{grid-template-columns:minmax(0,1fr)}
+  .setup-preview{display:none}
+}
+@media(max-width:600px){
+  body[data-view="landing"] #public-header{flex-direction:row;align-items:center;gap:8px;padding:8px 12px;min-height:56px}
+  .public-nav{gap:10px}.public-nav .feature-link{display:none}.public-nav a:not(.site-button){font-size:12px}
+  .public-nav .site-button{padding:7px 8px;font-size:12px}
+  .site-brand .logo{font-size:23px}.site-brand .logo small{display:none}
+  .site-opening{padding-top:39px}
+  .demo-layout,.demo-columns,.room-tour{grid-template-columns:1fr}
+  .demo-side{display:none}.demo-layout{min-height:0}
+  .demo-bar{padding:9px}.demo-controls button{padding:5px;font-size:12px}
+  .demo-phases span{font-size:11px;padding:6px 3px}
+  .demo-bar .demo-title{font-size:12px}
+  .demo-caption{align-items:start}
+  .feature-panel.wide,.feature-panel.short,.feature-panel.third{grid-column:1/-1}
+  .tour-nav{position:static;display:flex;flex-wrap:wrap;gap:2px;border-left:0;padding:0}
+  .tour-nav a{padding:6px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:has(body[data-view="landing"]){scroll-behavior:smooth}
+  .scene-entry{animation:scene-enter .33s ease-out both}
+  @keyframes scene-enter{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .site-opening .demo-frame{animation:frame-enter .6s ease-out both}
+  @keyframes frame-enter{from{opacity:.5;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+}
 </style></head>
-<body><header><div class="logo" aria-label="Multi by Earny"><i aria-hidden="true"><span class="mark"></span></i><span class="word-logo" aria-hidden="true"><span class="mark"></span>ulti</span><small aria-hidden="true">by Earny</small></div><nav class="tabs" aria-label="Primary navigation"><button data-action="landing">Home</button><button data-action="studio">Studio</button><button data-action="room">Client room</button><button data-action="pricing">Pricing</button></nav></header>
-<main id="screen"></main><footer>Multi preview · Use sample data. Workspace changes stay in this browser. <a href="#pricing">Pricing</a> <a href="#client-room">Client demo</a></footer>
+<body><header id="public-header"></header><header id="app-header"><div class="logo" aria-label="Multi by Earny"><i aria-hidden="true"><span class="mark"></span></i><span class="word-logo" aria-hidden="true"><span class="mark"></span>ulti</span><small aria-hidden="true">by Earny</small></div><nav class="tabs" aria-label="Primary navigation"><button data-action="landing">Home</button><button data-action="studio">Studio</button><button data-action="room">Client room</button><button data-action="pricing">Pricing</button></nav></header>
+<main id="screen"></main><footer id="app-footer">Multi preview · Use sample data. Workspace changes stay in this browser. <a href="#pricing">Pricing</a> <a href="#client-room">Client demo</a></footer>
 <dialog id="editor" aria-labelledby="dialog-title"><div class="topline"><h2 id="dialog-title"></h2><button class="close" data-action="close" aria-label="Close dialog">×</button></div><form id="form"></form></dialog>
 <script type="module">
 const key = 'multi-earny-prototype-v1';
@@ -125,7 +298,7 @@ function readState(){
   catch { return structuredClone(sample); }
 }
 let state = readState();
-const routes = {landing:'',studio:'studio',room:'client-room',pricing:'pricing'};
+const routes = {landing:'',studio:'studio',room:'client-room',pricing:'billing',onboarding:'start'};
 let view = readRoute();
 let formAction;
 const screen = document.querySelector('#screen');
@@ -143,19 +316,184 @@ function save(){
 function hero(label,title,description,action=''){
   return '<section class="hero"><div><div class="label">'+label+'</div><h1>'+title+'</h1><p>'+description+'</p></div>'+action+'</section>';
 }
+const siteBrand = '<a class="site-brand" href="#" aria-label="Multi by Earny home"><span class="logo" aria-hidden="true"><span class="word-logo"><span class="mark"></span>ulti</span><small>by Earny</small></span></a>';
+const signupLink = (label='Start setup') => '<a class="site-button" href="#start">'+label+'</a>';
+const demoViews = ['Project desk','Client room','Brand handover'];
+let demoView = 0;
+let billingCycle = 'monthly';
+let tourObserver;
+let demoTimer;
+let demoPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function demoVisual(mode){
+  const phases = '<div class="demo-phases"><span>Discover</span><span>Strategy</span><span>Design</span><span>Deliver</span></div>';
+  if(mode===2){
+    return '<p class="demo-sub">Fieldwork Studio / Client handover</p><h3>Ridge Coffee identity</h3><div class="mood-samples"><span>Forest · #254438</span><span>Cloud · #DCC9E7</span><span>Clay · #D7A88C</span></div><div class="demo-panel" style="margin-top:12px"><strong>Approved assets</strong><div class="demo-row">Primary wordmark <span class="demo-chip">SVG</span></div><div class="demo-row">Packaging guidelines <span class="demo-chip">PDF</span></div></div>';
+  }
+  const client = mode===1;
+  return '<p class="demo-sub">'+(client?'Ridge Coffee / Client room':'Fieldwork Studio / Projects')+'</p><h3>Ridge Coffee rebrand</h3>'+phases+
+    '<div class="demo-columns"><div class="demo-panel"><strong>'+(client?'Shared with you':'Project queue')+'</strong><div class="demo-row">Identity directions <span class="demo-chip">In review</span></div><div class="demo-row">Packaging mockups <span class="demo-chip">Draft</span></div><div class="demo-row">Kickoff brief <span class="demo-chip">Approved</span></div></div>'+
+    '<div class="demo-panel"><strong>'+(client?'Your feedback':'Latest activity')+'</strong><p class="demo-note">“The forest palette feels right. Can we see it on the takeaway cup?”</p><p class="demo-sub" style="margin-top:8px">Ana · Ridge Coffee</p></div></div>';
+}
+
+function demoButtons(){
+  return demoViews.map((name,index)=>'<button type="button" data-action="demo-view" data-demo="'+index+'" aria-pressed="'+(demoView===index)+'">'+name+'</button>').join('');
+}
+
+function demoFrame({interactive=false,title='Fieldwork Studio',mode=0}={}){
+  return '<div class="demo-frame"><div class="demo-bar"><strong class="demo-title"><span class="demo-logo" aria-hidden="true"><span class="mark"></span></span>'+escapeText(title)+'</strong>'+
+    (interactive?'<div class="demo-controls" role="group" aria-label="Product preview">'+demoButtons()+'<button type="button" data-action="demo-pause">'+(demoPaused?'Play':'Pause')+'</button></div>':'<span>Workspace preview</span>')+
+    '</div><div class="demo-layout"><div class="demo-side" aria-hidden="true"><b>Workspace</b><span class="selected">Projects</span><span>Schedule</span><span>Reviews</span><span>Client rooms</span></div><div class="demo-main" '+(interactive?'id="hero-demo-panel" aria-live="polite"':'')+'>'+demoVisual(mode)+'</div></div></div>';
+}
+
+function panel(title,description,visual,span='short',id=''){
+  return '<article class="feature-panel '+span+(id?' tour-scene':'')+'" '+(id?'id="'+id+'"':'')+'><div class="feature-visual">'+visual+'</div><div class="feature-caption"><h3>'+title+'</h3><p>'+description+'</p></div></article>';
+}
+
+function sectionHeading(title,description){
+  return '<div class="site-heading"><h2>'+title+'</h2><p>'+description+'</p></div>';
+}
+
+const tour = [
+  ['timeline','Progress & updates','See which phase is active, what was shared and whose turn it is.','<div class="demo-panel"><strong>Ridge Coffee / Status</strong><div class="demo-row">Discovery <span class="demo-chip">Complete</span></div><div class="demo-row">Identity rounds <span class="demo-chip">Needs review</span></div><p class="demo-note">Round two is ready to review.</p></div>'],
+  ['feedback','Feedback & discovery','Collect kickoff answers, compare moodboards and keep review decisions with the work.','<div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Discovery prompt · What should your brand feel like at first glance?</p>'],
+  ['paperwork','Proposals & paperwork','Preview how scope, signature history and invoice status can stay together.','<div class="demo-columns"><div class="demo-panel"><strong>Identity proposal</strong><div class="demo-row">Scope and milestones <span class="demo-chip">Accepted</span></div><div class="demo-row">Design agreement <span class="demo-chip">Signed</span></div></div><div class="demo-panel"><strong>Invoice RC-018</strong><div class="demo-row">Identity deposit <span class="demo-chip">Paid</span></div><p class="demo-sub">R6,800 · example</p></div></div>'],
+  ['handover','Brand handover','Give clients a place to find approved assets and guidelines when the project is complete.','<div class="demo-columns"><div class="demo-panel"><strong>Brand library</strong><div class="demo-row">Wordmarks <span class="demo-chip">SVG</span></div><div class="demo-row">Usage guidelines <span class="demo-chip">PDF</span></div></div><div class="mood-samples" aria-label="Sample brand palette"><span>Forest</span><span>Cloud</span><span>Clay</span></div></div>']
+];
+
+const faq = [
+  ['Who is Multi for?','Independent creative studios and small teams that manage client projects.'],
+  ['What can I try today?','Create a sample project, share a review and switch to the client room to approve it or request changes.'],
+  ['Can I invite a client?','The optional client-room demo uses sample data. Secure invitations are part of the connected workspace release.'],
+  ['Will my team be able to work together?','The proposed plans cover one, three or ten seats. Shared accounts and permissions are part of the connected workspace release.'],
+  ['Can I use my own process?','The demo has a standard four-phase workflow. Reusable, customizable processes are planned.'],
+  ['What does White Label include?','It is the planned tier for your own client-facing domain, brand identity and sending address.'],
+  ['Can I use an AI assistant?','The agent examples illustrate planned MCP workflows for Claude, ChatGPT and Cursor.'],
+  ['Do I need a card to try it?','No card is needed for the demo. Paid plan prices shown here are for comparison.'],
+  ['Where do my changes go?','Demo projects and decisions stay in this browser. Use sample information while trying the preview.']
+];
+
+function updateDemo(index){
+  demoView=index;
+  document.querySelectorAll('[data-demo]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.demo)===demoView)));
+  const panel=document.querySelector('#hero-demo-panel');
+  if(panel) panel.innerHTML='<div class="scene-entry">'+demoVisual(demoView)+'</div>';
+}
+function startTourPlayback(){
+  clearInterval(demoTimer);
+  if(demoPaused) return;
+  demoTimer=setInterval(()=>{
+    const panel=document.querySelector('#hero-demo-panel');
+    if(!panel || document.hidden || panel.closest('.demo-frame').matches(':hover,:focus-within')) return;
+    const bounds=panel.getBoundingClientRect();
+    if(bounds.bottom>0 && bounds.top<window.innerHeight) updateDemo((demoView+1)%demoViews.length);
+  },6500);
+}
+function watchTour(){
+  tourObserver?.disconnect();
+  tourObserver = new IntersectionObserver(entries=>{
+    const entry=entries.find(item=>item.isIntersecting);
+    if(!entry) return;
+    document.querySelectorAll('.tour-nav a').forEach(link=>link.setAttribute('aria-current',String(link.hash==='#'+entry.target.id)));
+  },{rootMargin:'-20% 0px -55% 0px'});
+  document.querySelectorAll('.tour-scene').forEach(scene=>tourObserver.observe(scene));
+}
+
 function showcase(){
-  return hero('Multi by Earny','Run the work.<br>Keep clients in the loop.','Move projects forward with a shared plan, clear approvals and a dedicated client room.',btn('Try the workspace','start','primary'))+
-    '<section class="feature-section" aria-labelledby="features"><h2 id="features">From kickoff to handover</h2><div class="feature-cards">'+
-      '<article class="card"><h3>Run the studio</h3><p>Start a project, see its current phase and share a review. Tasks, reusable processes and scheduling are planned.</p>'+btn('Open studio demo','studio')+'</article>'+
-      '<article class="card"><h3>Give clients their own room</h3><p>Show what is ready and collect approvals or requests for changes. Paperwork, discovery and branded handover tools are planned.</p>'+btn('Open client demo','room')+'</article>'+
-      '<article class="card"><h3>Bring your AI into the project</h3><p>Planned MCP tools will let your assistant read project context and prepare drafts for you to review.</p></article>'+
-      '<article class="card"><h3>Make the room yours</h3><p>The planned White Label tier adds your domain, logo and sender address to the client experience.</p>'+btn('Compare plans','pricing')+'</article>'+
+  return '<section class="site-opening"><div class="site-wrap"><div class="site-intro"><h1>Make good work.<br><span>Keep it moving.</span></h1><div><p>Multi gives creative studios one place to plan projects, review work with clients and hand over the finished brand.</p><div class="actions">'+signupLink('Start for free')+'<a class="site-secondary" href="#features">Explore the product</a></div></div></div>'+
+    demoFrame({interactive:true,mode:demoView})+'<div class="demo-caption"><span>Sample project · Ridge Coffee</span><a href="#studio">Open interactive studio</a></div></div></section>'+
+    '<section class="site-wrap site-section" id="features">'+sectionHeading('A studio that knows what’s next.','Set the plan, see who owns the work and keep the next review in view. These sample screens show how the studio fits together.')+
+    '<div class="feature-matrix">'+
+    panel('Tasks','Track the work and see who owns it.','<div class="board-mini"><div><small>To do</small><span>Collect packaging specs</span></div><div><small>In progress</small><span>Refine the wordmark</span></div><div><small>Done</small><span>Confirm discovery notes</span></div></div>','wide')+
+    panel('Calendar','Keep calls, milestones and deadlines visible.','<div class="calendar-mini"><div><small>Mon</small><span>Kickoff</span></div><div><small>Wed</small><span>Design catch-up</span></div><div><small>Fri</small><span>Client review</span></div></div>')+
+    panel('Process','Use a repeatable path from brief to delivery.','<div class="demo-phases"><span>Discover</span><span>Strategy</span><span>Design</span><span>Deliver</span></div><div class="demo-row">Send concept review <span class="demo-chip">Client next</span></div>','wide')+
+    panel('Connected tools','See where calendars, files and alerts fit.','<div class="tools-mini"><span>Google Calendar</span><span>Drive</span><span>Slack</span><span>Dropbox</span></div>')+
+    panel('Finance','See money received, due and spent.','<div class="demo-sub">Received · R48,500</div><div class="chart-mini" aria-hidden="true">'+[28,42,34,65,57,72,59,89,70,94].map(height=>'<span style="--bar:'+height+'%"></span>').join('')+'</div>','wide')+
+    panel('Team access','Give each person the right scope.','<div class="demo-panel"><div class="demo-row">Studio admin <span class="demo-chip">Team & finance</span></div><div class="demo-row">Designer <span class="demo-chip">Project access</span></div></div>')+
     '</div></section>'+
-    '<section class="feature-section faq" aria-labelledby="faq"><h2 id="faq">Common questions</h2>'+
-      '<details><summary>What can I try today?</summary><p>Create a sample project, share a review, and switch to the client room to approve it or request changes.</p></details>'+
-      '<details><summary>Do I need a card?</summary><p>The demo is free to open. The proposed Free plan includes one active client and one seat.</p></details>'+
-      '<details><summary>Can I invite a real client?</summary><p>Client invitations and secure sign-in are in development. The current demo stores changes in this browser.</p></details>'+
-    '</section>';
+    '<section class="site-wrap site-section" id="client-work">'+sectionHeading('Give every client a clear next step.','See the project from their side, from the first update to the final files.')+
+    '<div class="room-tour"><nav class="tour-nav" aria-label="Client workflow sections">'+tour.map(([id,title],index)=>'<a href="#'+id+'" aria-current="'+(index===0)+'">'+title+'</a>').join('')+'</nav><div class="tour-scenes">'+tour.map(([id,title,description,visual])=>panel(title,description,visual,'',id)).join('')+'</div></div><p class="demo-caption"><a href="#client-room">Try the sample client room</a></p></section>'+
+    '<section class="site-wrap site-section" id="agents">'+sectionHeading('Give your AI the project context.','A preview of how connected assistants could read the brief and prepare drafts through MCP.')+
+    '<div class="feature-matrix">'+panel('Context, ready to use','Sample MCP reads pull the brief, review status and recent feedback.','<div class="demo-panel"><strong>What did Ridge request in their review?</strong><div class="demo-row"><code>get_project_brief</code><span class="demo-chip">Read</span></div><div class="demo-row"><code>get_review_status</code><span class="demo-chip">Read</span></div><p class="demo-note">Keep the forest palette and mock up a takeaway cup for the next review.</p></div>','wide')+
+    panel('Your assistant, your process','Planned support for Claude, ChatGPT and Cursor, with studio instructions and review before sharing.','<div class="tools-mini"><span>Claude</span><span>ChatGPT</span><span>Cursor</span></div><p class="demo-note">Studio instruction · Draft the kickoff email and leave it for review.</p>')+'</div></section>'+
+    '<section class="site-wrap site-section">'+sectionHeading('A client experience under your name.','White Label is planned for studios that want to carry their identity through the room, notifications and handover.')+
+    '<div class="feature-matrix">'+panel('Your domain','Give clients an address they recognize.','<div class="demo-panel"><strong>Fieldwork Client Desk</strong><div class="demo-row">portal.fieldwork.example <span class="demo-chip">Example</span></div></div>','third')+
+    panel('Your sender','Put your studio name and address on client updates.','<div class="demo-panel"><strong>Fieldwork Studio</strong><p class="demo-note">Your new concept round is ready.</p></div>','third')+
+    panel('Your studio helper','Give clients a familiar voice for simple project questions.','<div class="demo-panel"><strong>Fieldwork Guide</strong><p class="demo-note">Your next review is ready in the project room.</p></div>','third')+'</div></section>'+
+    '<section class="site-wrap site-section" id="pricing">'+pricingContent(true)+'</section>'+
+    '<section class="site-wrap site-section" id="faq"><div class="site-faq">'+sectionHeading('Questions about Multi?','')+
+    faq.map(([question,answer])=>'<details><summary>'+question+'</summary><p>'+answer+'</p></details>').join('')+'</div></section>'+
+    '<div class="site-wrap"><section class="site-close"><h2>Start with one project.</h2><div class="actions">'+signupLink('Try Multi for free')+'<a class="site-secondary" href="#studio">Open the studio demo</a></div></section><footer class="site-footer"><div>'+siteBrand+'<p>Studio software by Earny.</p></div><nav aria-label="Footer navigation"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#login">Log in</a><a href="#client-room">Client demo</a><a href="https://www.earny.co.za/">Earny</a></nav></footer></div>';
+}
+const setupSteps = ['Account','Contact','Starting point','Studio profile','Tools','Ready'];
+const setupData = {step:0,mode:'start',email:'',country:'+27',phone:'',workflow:'Brand identity',first:'',last:'',studio:'',tools:[]};
+const setupButton = label=>'<button class="site-button" type="submit">'+label+'</button>';
+const setupInput = (label,name,value,attributes='')=>'<label>'+label+'<input name="'+name+'" value="'+escapeText(value)+'" '+attributes+'></label>';
+
+function setupFields(){
+  const data=setupData;
+  switch(data.step){
+    case 0:
+      return '<h1>'+(data.mode==='login'?'Sign in to Multi':'Start with Multi')+'</h1><p>Use sample details to walk through setup.</p>'+
+        '<button type="button" class="site-secondary" data-action="google-preview">Continue with Google</button><div class="setup-divider">or use email</div>'+
+        '<form id="setup-form">'+setupInput('Email','email',data.email,'type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com"')+setupButton('Continue in demo')+'</form>'+
+        '<p role="status" class="setup-note" id="google-status"></p><p class="setup-note"><a href="#studio">Open the sample workspace</a></p>';
+    case 1:
+      return '<h1>Add a contact number</h1><p>Optional in the preview. Use sample details.</p><form id="setup-form"><div class="setup-pair"><label>Country code<select name="country">'+['+27','+1','+44','+61','+49','+234','+254','+971','Other'].map(code=>'<option'+(code===data.country?' selected':'')+'>'+code+'</option>').join('')+'</select></label>'+
+        setupInput('Phone number','phone',data.phone,'type="tel" autocomplete="off" maxlength="24" placeholder="82 000 0000"')+'</div>'+setupButton('Continue')+'</form>';
+    case 2:
+      return '<h1>Choose a starting workflow</h1><p>You can use it as a reference when setting up your first project.</p><form id="setup-form"><label>Workflow<select name="workflow">'+['Brand identity','Web & Shopify','General creative project'].map(option=>'<option'+(option===data.workflow?' selected':'')+'>'+option+'</option>').join('')+'</select></label>'+setupButton('Continue')+'</form>';
+    case 3:
+      return '<h1>Make it your studio</h1><p>Give your workspace a name.</p><form id="setup-form"><div class="setup-pair">'+
+        setupInput('First name','first',data.first,'maxlength="60" required')+setupInput('Last name','last',data.last,'maxlength="60"')+'</div>'+
+        setupInput('Studio name','studio',data.studio,'maxlength="100" required')+setupButton('Continue')+'</form>';
+    case 4:
+      return '<h1>Choose your tools</h1><p>Save your preferences for this setup preview.</p><form id="setup-form"><div class="setup-options">'+['AI assistant','Google Calendar','Slack'].map(tool=>'<label><input type="checkbox" name="tools" value="'+tool+'"'+(data.tools.includes(tool)?' checked':'')+'> '+tool+'</label>').join('')+'</div>'+
+        setupButton('Continue')+'<button type="button" class="site-secondary" data-action="setup-later">Set up integrations later</button></form>';
+    default:
+      return '<h1>Your studio is ready to explore</h1><p>'+escapeText(data.studio)+' · '+escapeText(data.workflow)+'</p><form id="setup-form">'+setupButton('Open studio')+'</form>';
+  }
+}
+
+function onboarding(){
+  return '<div class="setup-layout"><section class="setup-main"><button type="button" class="setup-back" data-action="setup-back">'+(setupData.step===0?'Home':'Back')+'</button>'+
+    '<div class="setup-copy scene-entry">'+siteBrand+'<div style="height:28px"></div>'+setupFields()+'</div>'+
+    '<div class="setup-stepper"><span class="setup-dots" aria-hidden="true">'+setupSteps.map((_,i)=>'<span class="'+(setupData.step===i?'now':'')+'"></span>').join('')+'</span>Step '+(setupData.step+1)+' of '+setupSteps.length+' · '+setupSteps[setupData.step]+'</div>'+
+    '</section><aside class="setup-preview" aria-hidden="true">'+demoFrame({title:setupData.studio||'Your studio',mode:setupData.step===5?1:0})+'</aside></div>';
+}
+
+function moveSetup(step){
+  setupData.step=step;
+  render();
+  screen.querySelector('.setup-copy h1')?.setAttribute('tabindex','-1');
+  screen.querySelector('.setup-copy h1')?.focus({preventScroll:true});
+}
+
+function submitSetup(event){
+  event.preventDefault();
+  const formData=new FormData(event.target);
+  const fields=Object.fromEntries([...formData].map(([name,value])=>[name,value.trim()]));
+  if(event.target.elements.studio && !fields.studio){
+    event.target.elements.studio.value='';
+    event.target.reportValidity();
+    return;
+  }
+  if(event.target.elements.first && !fields.first){
+    event.target.elements.first.value='';
+    event.target.reportValidity();
+    return;
+  }
+  if(setupData.step===4) fields.tools=formData.getAll('tools');
+  Object.assign(setupData,fields);
+  if(setupData.step<setupSteps.length-1){
+    moveSetup(setupData.step+1);
+    return;
+  }
+  state.name=setupData.studio;
+  state.setup={workflow:setupData.workflow,tools:setupData.tools};
+  Object.assign(setupData,{step:0,email:'',phone:'',first:'',last:'',studio:'',tools:[]});
+  changeView('studio');
+  save();
 }
 function stages(client){
   return '<div class="stages" aria-label="Project phases">'+steps.map((step,index)=>'<div class="stage '+(index<=client.phase?'active':'')+'" '+(index===client.phase?'aria-current="step"':'')+'>'+step+'</div>').join('')+'</div>';
@@ -196,37 +534,78 @@ const plans = [
   {name:'Team',price:399,description:'For studios running several projects.',action:'team',label:'View Team plan',featured:true,features:['3 seats and 10 active clients','25 GB storage','Reusable processes and documents','Studio branding and finance tools']},
   {name:'White Label',price:1199,description:'For a client experience under your own brand.',action:'white',label:'View White Label plan',features:['10 seats and 40 active clients','100 GB storage','Branded client portal and custom domain','Verified sender address and advanced controls']}
 ];
+const planRows = [
+  ['Seats','1','3','10'],['Active clients','1','10','40'],['File storage','1 GB','25 GB','100 GB'],
+  ['Client room and review workflow','Included','Included','Included'],
+  ['Reusable processes & studio branding','—','Included','Included'],
+  ['Documents and finance tools','—','Included','Included'],
+  ['Custom client domain and verified sender','—','—','Included']
+];
 function planCard(plan){
-  const price='R'+rand.format(plan.price);
-  const estimate=plan.price?('≈ '+dollars.format(plan.price/zarPerUsd)+' / month · VAT included'):'USD 0.00 · No card needed';
+  const quarterly=billingCycle==='quarterly';
+  const amount=plan.price*(quarterly?3:1);
+  const period=quarterly?'quarter':'month';
+  const price='R'+rand.format(amount);
+  const estimate=plan.price?('≈ '+dollars.format(amount/zarPerUsd)+' / '+period+' · VAT included'):'USD 0.00 · No card needed';
   const features=plan.features.map(feature=>'<li>'+feature+'</li>').join('');
-  return '<article class="card plan '+(plan.featured?'featured':'')+'"><h2>'+plan.name+'</h2><p class="plan-description">'+plan.description+'</p><p class="price">'+price+' <small>/ month</small></p><p class="usd">'+estimate+'</p><ul>'+features+'</ul>'+btn(plan.label,plan.action,plan.featured?'primary':'secondary')+'</article>';
+  return '<article class="card plan '+(plan.featured?'featured':'')+'"><h3>'+plan.name+'</h3><p class="plan-description">'+plan.description+'</p><p class="price">'+price+' <small>/ '+period+'</small></p><p class="usd">'+estimate+'</p><ul>'+features+'</ul>'+btn(plan.label,plan.action,plan.featured?'primary':'secondary')+'</article>';
 }
-function pricing(){
-  return '<section class="pricing-intro"><h1>Choose your plan</h1><p>Start with one client. Upgrade as your studio grows.</p></section>'+
-    '<div class="plans">'+plans.map(planCard).join('')+'</div>'+
-    '<p class="muted fx-note">Preview pricing. Paid plans are planned. USD estimates use the <a href="https://www.investing.com/currencies/usd-zar-historical-data">11 December 2026 reference rate</a>.</p>';
+function pricingContent(landing=false){
+  const title=landing?sectionHeading('Pricing','Start with one client. Move up when your studio needs more room.'):'<section class="pricing-intro"><h1>Choose your plan</h1><p>Start with one client. Upgrade as your studio grows.</p></section>';
+  return title+'<div class="cadence" role="group" aria-label="Billing frequency">'+['monthly','quarterly'].map(cycle=>'<button type="button" data-action="billing-cycle" data-cycle="'+cycle+'" aria-pressed="'+(cycle===billingCycle)+'">'+(cycle==='monthly'?'Monthly':'Quarterly')+'</button>').join('')+'</div>'+
+    '<div class="plans" aria-live="polite">'+plans.map(planCard).join('')+'</div><p class="muted fx-note">Preview prices in ZAR. Quarterly totals show three months at the current monthly price. USD estimates use the <a href="https://www.investing.com/currencies/usd-zar-historical-data">11 December 2026 reference rate</a>.</p>'+
+    '<div class="compare-scroll" role="region" tabindex="0" aria-label="Compare proposed plans"><table class="detail-table"><thead><tr><th scope="col">Compare proposed plans</th>'+plans.map(plan=>'<th scope="col">'+plan.name+'</th>').join('')+'</tr></thead><tbody>'+planRows.map(([feature,...values])=>'<tr><th scope="row">'+feature+'</th>'+values.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
+function pricing(){return pricingContent();}
 function readRoute(){
-  const found=Object.keys(routes).find(page=>routes[page]===location.hash.slice(1));
-  return found||'landing';
+  const hash=location.hash.slice(1);
+  if(hash==='login') return 'onboarding';
+  return Object.keys(routes).find(page=>routes[page]===hash)||'landing';
 }
 function showPlan(name){
   openForm(name,'<p class="muted">This plan is part of the pricing preview. You can try the project and client workflow in the demo.</p>','Try the demo',()=>changeView('studio'));
 }
-const pages={landing:showcase,studio,room,pricing};
+const pages={landing:showcase,studio,room,pricing,onboarding};
+document.querySelector('#public-header').innerHTML=siteBrand+'<nav class="public-nav" aria-label="Main navigation"><a class="feature-link" href="#features">Features</a><a href="#pricing">Pricing</a><a href="#login">Log in</a>'+signupLink('Start for free')+'</nav>';
 function render(){
+  document.body.dataset.view=view;
   screen.innerHTML=pages[view]();
-  document.querySelectorAll('header nav button').forEach(button=>button.setAttribute('aria-current',button.dataset.action===view?'true':'false'));
+  document.querySelectorAll('#app-header button').forEach(button=>button.setAttribute('aria-current',String(button.dataset.action===view)));
+  if(view==='landing'){watchTour();startTourPlayback();}
+  else {tourObserver?.disconnect();clearInterval(demoTimer);}
+}
+function updateRoute(){
+  const next=readRoute();
+  if(next==='onboarding'){
+    const mode=location.hash==='#login'?'login':'start';
+    if(view!==next || setupData.mode!==mode){
+      setupData.mode=mode;
+      setupData.step=0;
+      renderTo(next);
+    }
+    return;
+  }
+  if(next!==view) renderTo(next);
+  if(next==='landing' && location.hash){
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+}
+function renderTo(next){
+  view=next;
+  render();
+  window.scrollTo({top:0,behavior:"instant"});
 }
 function changeView(next){
-  view=next;
   const nextHash=routes[next]?'#'+routes[next]:location.pathname+location.search;
-  if(readRoute()!==next) window.history.pushState(null,'',nextHash);
-  render();
+  if(location.hash!==(routes[next]?'#'+routes[next]:'')) window.history.pushState(null,'',nextHash);
+  if(next==='onboarding'){
+    setupData.mode='start';
+    setupData.step=0;
+  }
+  renderTo(next);
 }
-window.addEventListener('popstate',()=>{view=readRoute();render();});
-window.addEventListener('hashchange',()=>{view=readRoute();render();});
+window.addEventListener('popstate',updateRoute);
+window.addEventListener('hashchange',updateRoute);
 function openForm(title,fields,submit,handler){
   document.querySelector('#dialog-title').textContent=title;
   form.innerHTML=fields+'<button class="primary">'+submit+'</button>';
@@ -250,11 +629,22 @@ const actions={
   close:()=>dialog.close(),
   team:()=>showPlan('Team'),
   white:()=>showPlan('White Label'),
-  start:()=>openForm('Set up a demo studio',input('Studio name','studio'),'Open workspace',data=>{
-    state.name=data.studio;
-    save();
-    changeView('studio');
-  }),
+  start:()=>changeView('onboarding'),
+  'demo-view':button=>{updateDemo(Number(button.dataset.demo));startTourPlayback();},
+  'demo-pause':button=>{
+    demoPaused=!demoPaused;
+    button.textContent=demoPaused?'Play':'Pause';
+    startTourPlayback();
+  },
+  'billing-cycle':button=>{
+    billingCycle=button.dataset.cycle;
+    const holder=button.closest('.cadence');
+    holder.querySelectorAll('button').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.cycle===billingCycle)));
+    holder.nextElementSibling.innerHTML=plans.map(planCard).join('');
+  },
+  'google-preview':()=>{document.querySelector('#google-status').textContent='Google sign-in will be available when the Supabase project is connected.';},
+  'setup-back':()=>setupData.step?moveSetup(setupData.step-1):changeView('landing'),
+  'setup-later':()=>{setupData.tools=[];moveSetup(setupData.step+1);},
   new:()=>openForm('Add a client',input('Company name','name')+input('Project name','project'),'Create project',data=>{
     const id=crypto.randomUUID?.() ?? 'client-'+Date.now()+'-'+state.clients.length;
     state.clients.push({id,name:data.name,project:data.project,phase:0,review:null});
@@ -279,6 +669,7 @@ document.addEventListener('click',event=>{
   if(Object.hasOwn(pages,action)) changeView(action);
   else actions[action]?.(button);
 });
+document.addEventListener('submit',event=>{if(event.target.id==='setup-form') submitSetup(event);});
 form.addEventListener('submit',event=>{
   event.preventDefault();
   const data=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
@@ -291,5 +682,7 @@ form.addEventListener('submit',event=>{
   dialog.close();
   formAction(data);
 });
+setupData.mode=location.hash==='#login'?'login':'start';
 render();
+if(view==='landing'&&location.hash) requestAnimationFrame(updateRoute);
 </script></body></html>
