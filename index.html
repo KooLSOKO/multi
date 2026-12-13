@@ -19,7 +19,7 @@ main{max-width:1260px;margin:auto;padding:30px clamp(18px,4vw,60px) 55px}.hero{b
   --teal:#83dbc0;
 }
 body{
-  background:radial-gradient(ellipse at 78% 0%,#231c36 0%,transparent 440px),var(--paper);
+  background:var(--paper);
   min-height:100vh;
 }
 header{
@@ -35,7 +35,7 @@ header{
 .primary{background:var(--accent);border-color:var(--accent);color:#211735}
 main{min-height:calc(100vh - 155px);padding-top:40px}
 .hero{
-  background:linear-gradient(120deg,#29213b,#201d2b);
+  background:#151515;
   border:1px solid #413557;
   border-radius:25px;
   padding:clamp(24px,5vw,54px);
@@ -79,7 +79,7 @@ footer{font-size:13px}
 .pricing-intro p{color:var(--muted)}
 .plans{gap:18px;align-items:stretch}
 .plan{display:flex;flex-direction:column;padding:25px;position:relative}
-.plans .plan.featured{border:1px solid #a598e5;background:linear-gradient(160deg,#2b233e,#201b2b 58%)}
+.plans .plan.featured{border:1px solid #a598e5;background:#151515}
 .plans .plan h2{font-size:25px;margin:0 0 6px}
 .plan-description{min-height:48px;color:var(--muted)}
 .plan .price{font-size:clamp(36px,4.5vw,55px);font-weight:760;line-height:1.1;margin:16px 0 4px;font-variant-numeric:tabular-nums}
@@ -144,8 +144,6 @@ body:is([data-view="landing"],[data-view="onboarding"]) #screen{max-width:none;p
 .site-opening{position:relative;overflow:hidden;padding-top:clamp(53px,8vw,111px);padding-bottom:25px}
 .site-opening::before{
   content:"";position:absolute;inset:28% 0 0;pointer-events:none;
-  background:repeating-linear-gradient(125deg,transparent 0 31px,#c5f2df0d 32px 33px);
-  mask-image:radial-gradient(ellipse at 65% 63%,black 0%,transparent 73%);
 }
 .site-opening .site-wrap{position:relative}
 .site-intro{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(245px,.63fr);align-items:end;gap:32px;margin:0 0 clamp(27px,5vw,56px)}
@@ -188,7 +186,7 @@ body:is([data-view="landing"],[data-view="onboarding"]) #screen{max-width:none;p
 .feature-matrix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .feature-panel{display:flex;flex-direction:column;overflow:hidden;min-width:0;background:#181a1e;border:1px solid #2e3138;border-radius:13px}
 .feature-panel.wide{grid-column:span 7}.feature-panel.short{grid-column:span 5}.feature-panel.third{grid-column:span 4}
-.feature-visual{min-height:176px;padding:19px;background:linear-gradient(135deg,#22262b,#191c22);display:grid;align-content:center;overflow:hidden}
+.feature-visual{min-height:176px;padding:19px;background:#191919;display:grid;align-content:center;overflow:hidden}
 .feature-caption{padding:16px 18px 20px;border-top:1px solid #303239}
 .feature-caption h3{font-weight:650;margin:0 0 4px}
 .feature-caption p{color:#b1b3bd;margin:0;font-size:14px}
@@ -199,7 +197,7 @@ body:is([data-view="landing"],[data-view="onboarding"]) #screen{max-width:none;p
 .calendar-mini div:nth-child(2) span{background:#284238}.calendar-mini div:nth-child(3) span{background:#573a36}
 .tools-mini{display:flex;flex-wrap:wrap;gap:8px}.tools-mini span{background:#282c35;border:1px solid #424650;padding:9px 11px;border-radius:8px;font-size:14px}
 .chart-mini{display:flex;gap:7px;height:87px;align-items:end;border-bottom:1px solid #556657;margin-top:9px}
-.chart-mini span{flex:1;background:linear-gradient(#8bc9ad,#2f5043);height:var(--bar);border-radius:3px 3px 0 0}
+.chart-mini span{flex:1;background:#456d56;height:var(--bar);border-radius:3px 3px 0 0}
 .room-tour{display:grid;grid-template-columns:minmax(140px,.5fr) minmax(0,2fr);gap:26px}
 .tour-nav{position:sticky;top:91px;align-self:start;display:grid;gap:6px;border-left:1px solid #434851;padding-left:10px}
 .tour-nav a{padding:8px 10px;text-decoration:none;color:#b4b8c4;border-radius:7px;font-size:14px}
@@ -210,7 +208,7 @@ body:is([data-view="landing"],[data-view="onboarding"]) #screen{max-width:none;p
 .tour-scene .feature-visual{min-height:210px}
 .mood-samples{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
 .mood-samples span{display:grid;align-items:end;min-height:100px;border-radius:7px;padding:9px;color:#151c1b;font-weight:750;font-size:14px;background:#b4dcca}
-.mood-samples span:nth-child(2){background:repeating-linear-gradient(125deg,#ead0ff 0 14px,#bc9ada 15px 29px)}
+.mood-samples span:nth-child(2){background:#d1bedb}
 .mood-samples span:nth-child(3){background:#f1c3aa}
 .detail-table{width:100%;border-collapse:collapse;font-size:14px}
 .detail-table th,.detail-table td{text-align:left;padding:12px;border-bottom:1px solid #373a42}
@@ -227,7 +225,7 @@ body[data-view="landing"] .plan .primary{background:#c5f2df;border-color:#c5f2df
 .site-faq details{border:1px solid #353840;border-radius:10px;padding:14px 17px;margin:8px 0}
 .site-faq summary{cursor:pointer;font-weight:600}
 .site-faq p{color:#b0b3bd;margin:9px 0 0}
-.site-close{padding:clamp(55px,9vw,130px) clamp(22px,5vw,66px);border:1px solid #405349;border-radius:18px;background:radial-gradient(ellipse at 75% 115%,#364c42,#1b2521 56%,#191c20)}
+.site-close{padding:clamp(55px,9vw,130px) clamp(22px,5vw,66px);border:1px solid #405349;border-radius:18px;background:#151515}
 .site-close h2{margin-bottom:22px}
 .site-footer{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid #31343a;padding:29px 0 40px;color:#acafb7;font-size:14px}
 .site-footer nav{display:flex;gap:16px;flex-wrap:wrap}.site-footer a{margin:0}
@@ -245,7 +243,7 @@ body[data-view="landing"] .plan .primary{background:#c5f2df;border-color:#c5f2df
 .setup-copy .site-button,.setup-copy .site-secondary{width:100%}
 .setup-stepper{display:flex;align-items:center;gap:8px;color:#b3b6c0;font-size:13px}
 .setup-dots{display:flex;gap:5px}.setup-dots span{width:8px;height:8px;border-radius:5px;background:#63666d}.setup-dots .now{width:23px;background:#c5f2df}
-.setup-preview{position:relative;display:grid;align-content:center;overflow:hidden;padding:35px;background:#171e1c;background-image:repeating-linear-gradient(125deg,transparent 0 30px,#a9e6cc14 31px 32px)}
+.setup-preview{position:relative;display:grid;align-content:center;overflow:hidden;padding:35px;background:#171e1c;background-image:none}
 .setup-preview .demo-frame{transform:rotate(-2deg);min-width:490px}
 .setup-preview .demo-layout{min-height:unset}
 .setup-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -283,6 +281,149 @@ body[data-view="landing"] .plan .primary{background:#c5f2df;border-color:#c5f2df
   .site-opening .demo-frame{animation:frame-enter .6s ease-out both}
   @keyframes frame-enter{from{opacity:.5;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 }
+/* Monochrome surfaces. Colour is reserved for actual project content and statuses. */
+:root,body[data-view="landing"],body[data-view="onboarding"]{
+  --paper:#0b0b0b;--white:#151515;--ink:#f3f3f3;--muted:#a8a8a8;
+  --line:#292929;--accent:#f0f0f0;--teal:#80c8a3;
+}
+body,#public-header,body[data-view="landing"] #public-header{background:#0b0b0b}
+#public-header,.demo-bar,.demo-side,.feature-caption{border-color:#252525}
+.primary,.site-button,body[data-view="landing"] .plan .primary{background:#ededed;color:#121212;border-color:#ededed}
+.site-button:hover{background:#fff}
+.site-secondary,.tabs button,button.secondary{background:#171717;border-color:#303030;color:#ededed}
+.site-secondary:hover,.row:hover{background:#232323}
+.tabs [aria-current=true],.workspace-nav [aria-current=true],.workspace-nav button:hover{background:#282828;border-color:#414141;color:#f4f4f4}
+.hero,.workspace-nav,.review,.notice,dialog,.card,.plans .plan.featured,body[data-view="landing"] .plans .featured{background:#151515;border-color:#303030;box-shadow:none}
+.hero .label,.hero p,.row[aria-pressed=true] strong{color:#d0d0d0}
+.pill{background:#252525;color:#ddd}.pill.approved{background:#20372b;color:#aee8c5}.pill.changes{background:#382d24;color:#f1c8ab}
+dialog::backdrop{background:#000b}
+.site-opening{padding-top:clamp(54px,7vw,94px)}
+.site-opening::before,.setup-preview::before,.site-close::before{
+  content:"";position:absolute;pointer-events:none;
+  background-image:radial-gradient(circle,#7777 1px,transparent 1.15px);background-size:6px 6px;
+  opacity:.34;
+}
+.site-opening::before{inset:30% 0 0;mask-image:radial-gradient(ellipse at center,#000,transparent 72%)}
+.site-intro{display:block;text-align:center;max-width:840px;margin:0 auto clamp(32px,5vw,52px)}
+.site-intro h1{font-size:clamp(42px,5.3vw,76px);font-weight:600;letter-spacing:-.06em;line-height:1.03}
+.site-intro h1 span{color:inherit}
+.site-intro p{max-width:565px;margin:21px auto 0;font-size:clamp(16px,1.4vw,19px);color:#aaa}
+.site-intro .actions{justify-content:center;margin-top:23px}
+.site-heading h2,.site-close h2{font-size:clamp(35px,4.1vw,57px)}
+.site-heading p,.feature-caption p,.demo-sub,.demo-caption,.site-faq p,.site-footer,.setup-copy p,.setup-stepper{color:#aaa}
+.site-heading{align-items:start;margin-bottom:38px}
+.demo-frame,.demo-side,.demo-main,.feature-panel,.feature-visual,.demo-panel{background:#111;border-color:#2b2b2b;box-shadow:none}
+.demo-frame{border-radius:12px}
+.demo-bar{color:#aaa}
+.demo-logo{background:#ededed;color:#141414}
+.demo-side{color:#aaa}.demo-side .selected{background:#272727}
+.demo-controls button,.cadence button{color:#aaa}
+.demo-controls button[aria-pressed="true"],.cadence button[aria-pressed="true"]{background:#292929;border-color:#383838;color:#fafafa}
+.demo-phases span{background:#1b1b1b;border-color:#3f3f3f;color:#eee}
+.demo-phases span:nth-child(3){border-color:#939393;background:#252525;color:#fff}
+.demo-note{background:#222;color:#e3e3e3}
+.demo-row,.detail-table th,.detail-table td{border-color:#303030}
+.demo-caption a,.tour-nav a[aria-current="true"]{color:#eee}
+.demo-layout{min-height:390px}
+.feature-matrix{gap:10px}
+.studio-matrix{border:1px solid #262626;border-radius:14px;overflow:hidden;gap:1px;background:#282828}
+.studio-matrix .feature-panel{border:0;border-radius:0;background:#0e0e0e}
+.studio-matrix .feature-panel.wide{grid-column:span 8}
+.studio-matrix .feature-panel.short{grid-column:span 4}
+.studio-matrix .feature-visual{min-height:235px;padding:clamp(16px,2.5vw,33px);background:#0e0e0e}
+.studio-matrix .feature-caption{border:0;padding:8px clamp(16px,2.5vw,33px) 26px}
+.studio-matrix .feature-caption h3{font-size:24px}
+.board-mini>div,.calendar-mini>div,.tools-mini span,.calendar-mini span,.board-mini span{background:#191919;border-color:#333;color:#e9e9e9}
+.board-mini small,.calendar-mini small{color:#a9a9a9}
+.board-mini>div>span{border:1px solid #292929;margin-top:7px;padding:8px}
+.calendar-mini div:nth-child(2) span{background:#332823;color:#edc2a8}
+.calendar-mini div:nth-child(3) span{background:#282735;color:#d2cbea}
+.calendar-mini div:nth-child(1) span{background:#22342b;color:#c3e0ce}
+.chart-mini{border-color:#3d3d3d}.chart-mini span{background:#456d56}
+.integration-map{position:relative;min-height:210px;width:min(100%,342px);margin:auto}
+.integration-map::before,.integration-map::after{content:"";position:absolute;left:50%;top:50%;width:155px;height:155px;border:1px solid #333;border-radius:50%;transform:translate(-50%,-50%)}
+.integration-map::after{width:199px;height:199px;border-color:#252525}
+.integration-node,.integration-core{position:absolute;z-index:1;display:flex;align-items:center;gap:5px;transform:translate(-50%,-50%);border:1px solid #343434;border-radius:8px;background:#151515;padding:6px 7px;white-space:nowrap;font-size:11px;color:#dedede}
+.integration-node b{display:grid;place-items:center;border-radius:5px;width:21px;height:21px;background:var(--service);color:#fff;font-size:10px}
+.integration-core{left:50%;top:50%;width:45px;height:45px;justify-content:center;background:#ededed;border-color:#ededed;color:#141414;font-size:24px}
+.integration-node:nth-child(2){left:30%;top:15%}.integration-node:nth-child(3){left:70%;top:15%}.integration-node:nth-child(4){left:79%;top:50%}.integration-node:nth-child(5){left:70%;top:85%}.integration-node:nth-child(6){left:30%;top:85%}.integration-node:nth-child(7){left:21%;top:50%}
+.workflow-example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.workflow-example article{min-width:0;border:1px solid #303030;border-radius:8px;background:#151515;padding:10px;font-size:14px}
+.workflow-example strong,.workflow-example span{display:block}
+.workflow-example span{color:#aaa;font-size:12px;margin-top:5px}
+.tour-nav{border-color:#353535}.tour-nav a{color:#aaa}.tour-nav a[aria-current="true"]{background:#252525}
+.tour-scene .feature-visual{min-height:300px;padding:clamp(17px,3vw,34px)}
+.tour-scene .feature-caption{padding:20px clamp(17px,3vw,34px)}
+.timeline-row{display:grid;grid-template-columns:minmax(98px,1fr) 2fr;align-items:center;gap:8px;border-top:1px solid #303030;padding:7px 0;font-size:13px}
+.time-track{display:flex;gap:4px;background:#191919;padding:3px;height:22px;border-radius:4px}
+.time-track span{width:var(--length);margin-left:var(--offset);border-radius:3px;background:#454545}.timeline-row.active .time-track span{background:#876749}
+.tour-supplement{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.paper-example{background:#eee;color:#161616;padding:18px;border-radius:7px;min-height:113px}
+.paper-example strong,.paper-example span{display:block}.paper-example span{color:#525252;margin-top:5px;font-size:13px}
+.agent-preview{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(265px,.75fr);gap:14px}
+.agent-examples{display:grid;gap:10px}.agent-examples .feature-visual{min-height:215px}
+.agent-side{position:sticky;top:91px;align-self:start;display:grid;gap:8px}
+.agent-side .demo-controls,.agent-side .demo-panel{border:1px solid #333;border-radius:10px;background:#161616;padding:10px}
+.agent-side .demo-panel{padding:17px;min-height:235px}
+.agent-side .demo-controls button{flex:1}
+.site-faq details,.site-close,.site-footer{border-color:#292929}
+.site-close{position:relative;overflow:hidden;text-align:center;background:#0e0e0e}
+.site-close>*{position:relative}
+.site-close::before{inset:35% 0 0;mask-image:radial-gradient(ellipse at bottom,#000,transparent 68%)}
+.site-close .actions{justify-content:center}
+.setup-preview{background:#0e0e0e;border-left:1px solid #232323}
+.setup-preview::before{inset:0;mask-image:radial-gradient(ellipse at 45% 50%,#000,transparent 75%)}
+.setup-preview .demo-frame,.setup-preview .setup-example{position:relative;transform:none;min-width:0}
+.setup-example{display:grid;gap:10px;border:1px solid #303030;background:#151515;padding:28px;border-radius:12px;max-width:415px;margin:auto}
+.setup-copy input:not([type=checkbox]),.setup-copy select,.setup-options label{background:#1b1b1b;border-color:#363636}
+.setup-dots .now{background:#ededed}
+.cadence{background:#111;border-color:#303030}
+.compare-scroll{border:0;border-radius:0;margin-top:0}
+.compare-scroll .detail-table{table-layout:fixed;border-collapse:separate;border-spacing:0;background:#0b0b0b}
+.compare-scroll .detail-table thead th{vertical-align:bottom;padding:0 5px;border-bottom:1px solid #292929}
+.compare-scroll .detail-table thead th:first-child{padding:0 10px 17px 0}
+.compare-scroll .detail-table thead th:first-child .cadence{margin-top:8px}
+.compare-scroll .detail-table :is(td,th){font-weight:500}
+.compare-scroll .detail-table tbody td:nth-child(3){background:#121212}
+.compare-scroll .detail-table .group-row th{padding-top:22px;color:#f0f0f0;font-weight:650}
+.pricing-head{display:grid;align-content:start;gap:6px;text-align:left;background:#101010;border:1px solid #2d2d2d;border-radius:10px 10px 0 0;padding:17px;min-height:225px}
+.pricing-head.featured{background:#161616;border-color:#515151}
+.pricing-head h3{font-weight:650;font-size:23px;margin:0}
+.pricing-head .plan-description{color:#aaa;font-size:14px;min-height:40px;margin:0}
+.pricing-head .price{margin:1px 0 0;font-size:clamp(30px,4.1vw,56px);line-height:1.1;font-weight:650;white-space:nowrap}
+.pricing-head .price small{font-size:13px;font-weight:500;letter-spacing:0;color:#aaa}
+.pricing-head .usd{font-size:13px;color:#aaa;margin:0 0 6px}
+.pricing-head button{width:100%}
+.mobile-plan-cards,.mobile-compare-label{display:none}
+@media(max-width:840px){
+  .studio-matrix .feature-panel.wide,.studio-matrix .feature-panel.short{grid-column:span 6}
+  .agent-preview{grid-template-columns:1fr}.agent-side{position:static}
+}
+@media(max-width:700px){
+  .site-intro h1{font-size:clamp(36px,8vw,51px)}
+  .mobile-plan-cards{display:block}
+  .mobile-plan-cards .plans{margin:16px 0;grid-template-columns:1fr}
+  .mobile-plan-cards .pricing-head{min-height:0;border-radius:10px}
+  .compare-scroll .detail-table thead th{padding:12px 8px}
+  .compare-scroll .detail-table thead th .pricing-head,.compare-scroll .detail-table thead .cadence{display:none}
+  .compare-scroll .mobile-compare-label{display:inline}
+}
+@media(min-width:841px){
+  .compare-scroll{overflow:visible}
+  body[data-view="landing"] .compare-scroll .detail-table thead{position:sticky;top:62px;z-index:2;background:#0b0b0b}
+}
+@media(min-width:841px) and (max-width:1050px){.pricing-head .price small{display:block}}
+@media(max-width:600px){
+  .studio-matrix .feature-panel.wide,.studio-matrix .feature-panel.short{grid-column:1/-1}
+  .studio-matrix .feature-visual{min-height:175px}
+  .tour-supplement{grid-template-columns:minmax(0,1fr)}
+  .tour-scene .feature-visual{min-height:190px}
+  .demo-layout{min-height:0}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.site-faq .site-heading{text-align:center}
+#hero-verb{display:inline-block;min-width:3em;text-align:center}
+@media(max-width:420px){.integration-node{font-size:10px;padding:5px}.integration-node b{width:17px;height:17px}.board-mini>div>span{padding:5px}.workflow-example article{padding:7px}.timeline-row{grid-template-columns:95px minmax(0,1fr)}}
 </style></head>
 <body><header id="public-header"></header><header id="app-header"><div class="logo" aria-label="Multi by Earny"><i aria-hidden="true"><span class="mark"></span></i><span class="word-logo" aria-hidden="true"><span class="mark"></span>ulti</span><small aria-hidden="true">by Earny</small></div><nav class="tabs" aria-label="Primary navigation"><button data-action="landing">Home</button><button data-action="studio">Studio</button><button data-action="room">Client room</button><button data-action="pricing">Pricing</button></nav></header>
 <main id="screen"></main><footer id="app-footer">Multi preview · Use sample data. Workspace changes stay in this browser. <a href="#pricing">Pricing</a> <a href="#client-room">Client demo</a></footer>
@@ -351,16 +492,64 @@ function panel(title,description,visual,span='short',id=''){
 }
 
 function sectionHeading(title,description){
-  return '<div class="site-heading"><h2>'+title+'</h2><p>'+description+'</p></div>';
+  return '<div class="site-heading"><h2>'+title+'</h2>'+(description?'<p>'+description+'</p>':'')+'</div>';
+}
+
+const heroVerbs = ['plan','review','deliver'];
+const integrationServices = [
+  ['GitHub','GH','#333'],['Pinterest','P','#a11b30'],['Slack','S','#563451'],
+  ['Google Drive','D','#2d604d'],['Google Calendar','31','#32516f'],['Dropbox','DB','#244d80']
+];
+function integrationsMap(){
+  return '<div class="integration-map" aria-label="Multi connections preview"><div class="integration-core" aria-label="Multi"><span class="mark"></span></div>'+
+    integrationServices.map(([name,letter,colour])=>'<div class="integration-node"><b aria-hidden="true" style="--service:'+colour+'">'+letter+'</b>'+name+'</div>').join('')+'</div>';
+}
+function timelinePreview(){
+  const rows=[['Discovery','48%','0%'],['Strategy','49%','16%'],['Design review','55%','36%'],['Delivery','33%','61%']];
+  return '<div class="demo-columns"><div class="demo-panel"><strong>Project timeline</strong>'+rows.map(([name,length,offset],i)=>'<div class="timeline-row '+(i===2?'active':'')+'"><span>'+name+'</span><div class="time-track" aria-hidden="true"><span style="--length:'+length+';--offset:'+offset+'"></span></div></div>').join('')+'</div>'+
+    '<div class="demo-panel"><strong>Conversation</strong><div class="demo-row">Identity round two <span class="demo-chip">Shared</span></div><p class="demo-note">Ana · Can we see this direction on the takeaway cup?</p><p class="demo-note">Fieldwork · I’ve added it to the next review.</p></div></div>';
+}
+
+function feedbackPreview(){
+  return '<div class="demo-panel"><strong>Review canvas · Identity directions</strong><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Ana · Forest is the strongest direction for our packaging.</p></div>'+
+    '<div class="tour-supplement"><div class="demo-panel"><strong>Discovery forms</strong><p class="demo-sub">What should the new identity communicate?</p><div class="demo-row">Ridge Coffee response <span class="demo-chip">Received</span></div></div><div class="demo-panel"><strong>Moodboards</strong><div class="mood-samples"><span>Texture</span><span>Type</span><span>Colour</span></div></div></div>';
+}
+
+function paperworkPreview(){
+  return '<div class="paper-example"><strong>Ridge Coffee / Brand identity proposal</strong><span>Scope · Schedule · Deliverables</span></div>'+
+    '<div class="tour-supplement"><div class="demo-panel"><strong>Contracts</strong><div class="demo-row">Design agreement <span class="demo-chip">Signed</span></div><p class="demo-sub">Signature record and addenda</p></div>'+
+    '<div class="demo-panel"><strong>Invoices</strong><div class="demo-row">RC-018 · Identity deposit <span class="demo-chip">Paid</span></div><p class="demo-sub">R6,800 · Example</p></div></div>';
+}
+
+function handoverPreview(){
+  return '<div class="paper-example"><strong>Ridge Coffee / Brand Hub</strong><span>Logo use, typography and core palette</span><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div></div>'+
+    '<div class="tour-supplement"><div class="demo-panel"><strong>File library</strong><div class="demo-row">Wordmarks <span class="demo-chip">SVG</span></div><div class="demo-row">Packaging guide <span class="demo-chip">PDF</span></div></div><div class="demo-panel"><strong>Brand tools</strong><div class="demo-row">Social layout <span class="demo-chip">Template</span></div><div class="demo-row">Export palette <span class="demo-chip">ASE</span></div></div></div>';
 }
 
 const tour = [
-  ['timeline','Progress & updates','See which phase is active, what was shared and whose turn it is.','<div class="demo-panel"><strong>Ridge Coffee / Status</strong><div class="demo-row">Discovery <span class="demo-chip">Complete</span></div><div class="demo-row">Identity rounds <span class="demo-chip">Needs review</span></div><p class="demo-note">Round two is ready to review.</p></div>'],
-  ['feedback','Feedback & discovery','Collect kickoff answers, compare moodboards and keep review decisions with the work.','<div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Discovery prompt · What should your brand feel like at first glance?</p>'],
-  ['paperwork','Proposals & paperwork','Preview how scope, signature history and invoice status can stay together.','<div class="demo-columns"><div class="demo-panel"><strong>Identity proposal</strong><div class="demo-row">Scope and milestones <span class="demo-chip">Accepted</span></div><div class="demo-row">Design agreement <span class="demo-chip">Signed</span></div></div><div class="demo-panel"><strong>Invoice RC-018</strong><div class="demo-row">Identity deposit <span class="demo-chip">Paid</span></div><p class="demo-sub">R6,800 · example</p></div></div>'],
-  ['handover','Brand handover','Give clients a place to find approved assets and guidelines when the project is complete.','<div class="demo-columns"><div class="demo-panel"><strong>Brand library</strong><div class="demo-row">Wordmarks <span class="demo-chip">SVG</span></div><div class="demo-row">Usage guidelines <span class="demo-chip">PDF</span></div></div><div class="mood-samples" aria-label="Sample brand palette"><span>Forest</span><span>Cloud</span><span>Clay</span></div></div>']
+  ['timeline','Progress & updates','Share a timeline and give each project its own conversation.',timelinePreview],
+  ['feedback','Feedback & discovery','Collect kickoff answers and discuss design directions next to the work.',feedbackPreview],
+  ['paperwork','Proposals, contracts & invoices','Keep scope, signature history and payment status connected to the project.',paperworkPreview],
+  ['handover','Brand Hub & handover','Give clients one place to find approved files, guidelines and tools.',handoverPreview]
 ];
 
+const agentModes=[
+  ['Claude','Summarize the latest review.','get_review_status','Ridge chose the forest palette. The next round needs a takeaway-cup mockup.'],
+  ['ChatGPT','Prepare the kickoff email.','read_studio_skill','Draft ready for review. It covers the kickoff call, the client brief and who owns the first deliverables.'],
+  ['Cursor','Find the approved brand files.','list_brand_assets','The wordmark SVG and packaging PDF are approved for the handover folder.']
+];
+let agentMode=0;
+function agentExample(){
+  const [name,task,tool,result]=agentModes[agentMode];
+  return '<strong>'+name+' · Example session</strong><p class="demo-note">'+task+'</p><div class="demo-row"><code>'+tool+'</code><span class="demo-chip">Read</span></div><p class="demo-note">'+result+'</p>';
+}
+function agentTour(){
+  return '<div class="agent-preview"><div class="agent-examples">'+
+    panel('Project context','An assistant can start from the brief, canvas and feedback.','<div class="demo-panel"><strong>Brand review canvas</strong><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Ana · Show Forest on the takeaway cup.</p></div>','')+
+    panel('Artifacts','Keep draft tools and prototypes attached to the project.','<div class="demo-panel"><strong>Project artifacts</strong><div class="demo-row">Packaging preview <span class="demo-chip">Prototype</span></div><div class="demo-row">Launch copy <span class="demo-chip">Draft</span></div></div>','')+
+    panel('Studio skills','Give your team and its assistants a shared way of working.','<div class="demo-panel"><strong>Shared instructions</strong><div class="demo-row">Kickoff email <span class="demo-chip">Studio</span></div><div class="demo-row">Client feedback round <span class="demo-chip">Studio</span></div></div>','')+
+    '</div><aside class="agent-side"><div class="demo-controls" role="group" aria-label="Assistant examples">'+agentModes.map(([name],index)=>'<button type="button" data-action="agent-mode" data-mode="'+index+'" aria-pressed="'+(index===agentMode)+'">'+name+'</button>').join('')+'</div><div class="demo-panel" id="agent-example" aria-live="polite">'+agentExample()+'</div></aside></div>';
+}
 const faq = [
   ['Who is Multi for?','Independent creative studios and small teams that manage client projects.'],
   ['What can I try today?','Create a sample project, share a review and switch to the client room to approve it or request changes.'],
@@ -376,6 +565,8 @@ const faq = [
 function updateDemo(index){
   demoView=index;
   document.querySelectorAll('[data-demo]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.demo)===demoView)));
+  const verb=document.querySelector('#hero-verb');
+  if(verb) verb.textContent=heroVerbs[demoView];
   const panel=document.querySelector('#hero-demo-panel');
   if(panel) panel.innerHTML='<div class="scene-entry">'+demoVisual(demoView)+'</div>';
 }
@@ -400,22 +591,20 @@ function watchTour(){
 }
 
 function showcase(){
-  return '<section class="site-opening"><div class="site-wrap"><div class="site-intro"><h1>Make good work.<br><span>Keep it moving.</span></h1><div><p>Multi gives creative studios one place to plan projects, review work with clients and hand over the finished brand.</p><div class="actions">'+signupLink('Start for free')+'<a class="site-secondary" href="#features">Explore the product</a></div></div></div>'+
+  return '<section class="site-opening"><div class="site-wrap"><div class="site-intro"><h1>Studios, clients and agents<br><span><span id="hero-verb">'+heroVerbs[demoView]+'</span> in one place.</span></h1><div><p>Multi gives creative studios one place to plan projects, review work with clients and hand over the finished brand.</p><div class="actions">'+signupLink('Start for free')+'<a class="site-secondary" href="#features">Explore the product</a></div></div></div>'+
     demoFrame({interactive:true,mode:demoView})+'<div class="demo-caption"><span>Sample project · Ridge Coffee</span><a href="#studio">Open interactive studio</a></div></div></section>'+
-    '<section class="site-wrap site-section" id="features">'+sectionHeading('A studio that knows what’s next.','Set the plan, see who owns the work and keep the next review in view. These sample screens show how the studio fits together.')+
-    '<div class="feature-matrix">'+
-    panel('Tasks','Track the work and see who owns it.','<div class="board-mini"><div><small>To do</small><span>Collect packaging specs</span></div><div><small>In progress</small><span>Refine the wordmark</span></div><div><small>Done</small><span>Confirm discovery notes</span></div></div>','wide')+
-    panel('Calendar','Keep calls, milestones and deadlines visible.','<div class="calendar-mini"><div><small>Mon</small><span>Kickoff</span></div><div><small>Wed</small><span>Design catch-up</span></div><div><small>Fri</small><span>Client review</span></div></div>')+
-    panel('Process','Use a repeatable path from brief to delivery.','<div class="demo-phases"><span>Discover</span><span>Strategy</span><span>Design</span><span>Deliver</span></div><div class="demo-row">Send concept review <span class="demo-chip">Client next</span></div>','wide')+
-    panel('Connected tools','See where calendars, files and alerts fit.','<div class="tools-mini"><span>Google Calendar</span><span>Drive</span><span>Slack</span><span>Dropbox</span></div>')+
-    panel('Finance','See money received, due and spent.','<div class="demo-sub">Received · R48,500</div><div class="chart-mini" aria-hidden="true">'+[28,42,34,65,57,72,59,89,70,94].map(height=>'<span style="--bar:'+height+'%"></span>').join('')+'</div>','wide')+
-    panel('Team access','Give each person the right scope.','<div class="demo-panel"><div class="demo-row">Studio admin <span class="demo-chip">Team & finance</span></div><div class="demo-row">Designer <span class="demo-chip">Project access</span></div></div>')+
+    '<section class="site-wrap site-section" id="features">'+sectionHeading('The studio, in one place.','Plan projects, run reviews and manage the work your studio does every day.')+
+    '<div class="feature-matrix studio-matrix">'+
+    panel('Tasks','Move the next piece of work forward.','<div class="board-mini"><div><small>To do</small><span>Collect packaging specs</span><span>Schedule the print review</span></div><div><small>In progress</small><span>Refine the wordmark</span><span>Build round two</span></div><div><small>Done</small><span>Confirm discovery notes</span><span>Share kickoff guide</span></div></div>','wide')+
+    panel('Calendar','Keep calls, milestones and deadlines visible.','<div class="calendar-mini"><div><small>Mon</small><span>09:30 Kickoff</span></div><div><small>Wed</small><span>11:00 Design catch-up</span><span>14:00 Planning</span></div><div><small>Fri</small><span>10:00 Client review</span></div></div>')+
+    panel('Connections','See the apps that can work alongside Multi.',integrationsMap())+
+    panel('Process','Give each project a path from brief to delivery.','<div class="workflow-example"><article><strong>Discovery</strong><span>Brief · Proposal · Deposit</span></article><article><strong>Design</strong><span>Moodboard · Concept review</span></article><article><strong>Delivery</strong><span>Brand Hub · Final invoice</span></article></div><div class="demo-row">Send concept review <span class="demo-chip">Client next</span></div>','wide')+
+    panel('Finance','See money received, due and spent.','<div class="workflow-example"><article><strong>R48,500</strong><span>Received</span></article><article><strong>R8,400</strong><span>Open</span></article><article><strong>R13,200</strong><span>Spent</span></article></div><div class="chart-mini" aria-hidden="true">'+[28,42,34,65,57,72,59,89,70,94].map(height=>'<span style="--bar:'+height+'%"></span>').join('')+'</div>','wide')+
+    panel('Team','Give each person the right scope.','<div class="demo-panel"><div class="demo-row">Studio admin <span class="demo-chip">Team & finance</span></div><div class="demo-row">Designer <span class="demo-chip">Project access</span></div></div>')+
     '</div></section>'+
-    '<section class="site-wrap site-section" id="client-work">'+sectionHeading('Give every client a clear next step.','See the project from their side, from the first update to the final files.')+
-    '<div class="room-tour"><nav class="tour-nav" aria-label="Client workflow sections">'+tour.map(([id,title],index)=>'<a href="#'+id+'" aria-current="'+(index===0)+'">'+title+'</a>').join('')+'</nav><div class="tour-scenes">'+tour.map(([id,title,description,visual])=>panel(title,description,visual,'',id)).join('')+'</div></div><p class="demo-caption"><a href="#client-room">Try the sample client room</a></p></section>'+
-    '<section class="site-wrap site-section" id="agents">'+sectionHeading('Give your AI the project context.','A preview of how connected assistants could read the brief and prepare drafts through MCP.')+
-    '<div class="feature-matrix">'+panel('Context, ready to use','Sample MCP reads pull the brief, review status and recent feedback.','<div class="demo-panel"><strong>What did Ridge request in their review?</strong><div class="demo-row"><code>get_project_brief</code><span class="demo-chip">Read</span></div><div class="demo-row"><code>get_review_status</code><span class="demo-chip">Read</span></div><p class="demo-note">Keep the forest palette and mock up a takeaway cup for the next review.</p></div>','wide')+
-    panel('Your assistant, your process','Planned support for Claude, ChatGPT and Cursor, with studio instructions and review before sharing.','<div class="tools-mini"><span>Claude</span><span>ChatGPT</span><span>Cursor</span></div><p class="demo-note">Studio instruction · Draft the kickoff email and leave it for review.</p>')+'</div></section>'+
+    '<section class="site-wrap site-section" id="client-work">'+sectionHeading('A room for every client project.','Share progress, collect feedback and hand over the finished work in one client-facing space.')+
+    '<div class="room-tour"><nav class="tour-nav" aria-label="Client workflow sections">'+tour.map(([id,title],index)=>'<a href="#'+id+'" aria-current="'+(index===0)+'">'+title+'</a>').join('')+'</nav><div class="tour-scenes">'+tour.map(([id,title,description,visual])=>panel(title,description,visual(),'',id)).join('')+'</div></div><p class="demo-caption"><a href="#client-room">Try the sample client room</a></p></section>'+
+    '<section class="site-wrap site-section" id="agents">'+sectionHeading('Bring your agents into the studio.','Example sessions show how planned MCP connections can use project context and studio instructions.')+agentTour()+'</section>'+
     '<section class="site-wrap site-section">'+sectionHeading('A client experience under your name.','White Label is planned for studios that want to carry their identity through the room, notifications and handover.')+
     '<div class="feature-matrix">'+panel('Your domain','Give clients an address they recognize.','<div class="demo-panel"><strong>Fieldwork Client Desk</strong><div class="demo-row">portal.fieldwork.example <span class="demo-chip">Example</span></div></div>','third')+
     panel('Your sender','Put your studio name and address on client updates.','<div class="demo-panel"><strong>Fieldwork Studio</strong><p class="demo-note">Your new concept round is ready.</p></div>','third')+
@@ -455,11 +644,17 @@ function setupFields(){
   }
 }
 
+function setupPreview(){
+  if(setupData.step===0){
+    return '<article class="setup-example"><div class="demo-panel"><strong>Ridge Coffee / Client room</strong><div class="demo-row">Identity directions <span class="demo-chip">Shared</span></div><p class="demo-note">Your latest design round is ready to review.</p></div><div><h3>See the client’s side</h3><p class="muted">A project room keeps versions, comments and decisions together.</p></div></article>';
+  }
+  return demoFrame({title:setupData.studio||'Your studio',mode:setupData.step===5?1:0});
+}
 function onboarding(){
   return '<div class="setup-layout"><section class="setup-main"><button type="button" class="setup-back" data-action="setup-back">'+(setupData.step===0?'Home':'Back')+'</button>'+
     '<div class="setup-copy scene-entry">'+siteBrand+'<div style="height:28px"></div>'+setupFields()+'</div>'+
     '<div class="setup-stepper"><span class="setup-dots" aria-hidden="true">'+setupSteps.map((_,i)=>'<span class="'+(setupData.step===i?'now':'')+'"></span>').join('')+'</span>Step '+(setupData.step+1)+' of '+setupSteps.length+' · '+setupSteps[setupData.step]+'</div>'+
-    '</section><aside class="setup-preview" aria-hidden="true">'+demoFrame({title:setupData.studio||'Your studio',mode:setupData.step===5?1:0})+'</aside></div>';
+    '</section><aside class="setup-preview" aria-hidden="true">'+setupPreview()+'</aside></div>';
 }
 
 function moveSetup(step){
@@ -534,27 +729,47 @@ const plans = [
   {name:'Team',price:399,description:'For studios running several projects.',action:'team',label:'View Team plan',featured:true,features:['3 seats and 10 active clients','25 GB storage','Reusable processes and documents','Studio branding and finance tools']},
   {name:'White Label',price:1199,description:'For a client experience under your own brand.',action:'white',label:'View White Label plan',features:['10 seats and 40 active clients','100 GB storage','Branded client portal and custom domain','Verified sender address and advanced controls']}
 ];
-const planRows = [
-  ['Seats','1','3','10'],['Active clients','1','10','40'],['File storage','1 GB','25 GB','100 GB'],
-  ['Client room and review workflow','Included','Included','Included'],
-  ['Reusable processes & studio branding','—','Included','Included'],
-  ['Documents and finance tools','—','Included','Included'],
-  ['Custom client domain and verified sender','—','—','Included']
+const planGroups=[
+  ['Studio capacity',[
+    ['Team members','1','3','10'],['Active clients','1','10','40'],['File storage','1 GB','25 GB','100 GB']
+  ]],
+  ['Client experience',[
+    ['Client rooms and approvals','Included','Included','Included'],
+    ['Brand handover','Basic','Included','Included'],
+    ['Studio logo and colours','—','Included','Included'],
+    ['Custom client domain','—','—','Included'],
+    ['Verified sender address','—','—','Included'],
+    ['Branded helper','—','—','Planned']
+  ]],
+  ['Studio workflow',[
+    ['Project phases','Standard','Reusable','Reusable'],
+    ['Documents and finance tools','—','Included','Included'],
+    ['Discovery and proposals','Planned','Planned','Planned'],
+    ['AI and calendar connections','Planned','Planned','Planned']
+  ]]
 ];
-function planCard(plan){
+function planPrice(plan){
   const quarterly=billingCycle==='quarterly';
   const amount=plan.price*(quarterly?3:1);
   const period=quarterly?'quarter':'month';
-  const price='R'+rand.format(amount);
   const estimate=plan.price?('≈ '+dollars.format(amount/zarPerUsd)+' / '+period+' · VAT included'):'USD 0.00 · No card needed';
-  const features=plan.features.map(feature=>'<li>'+feature+'</li>').join('');
-  return '<article class="card plan '+(plan.featured?'featured':'')+'"><h3>'+plan.name+'</h3><p class="plan-description">'+plan.description+'</p><p class="price">'+price+' <small>/ '+period+'</small></p><p class="usd">'+estimate+'</p><ul>'+features+'</ul>'+btn(plan.label,plan.action,plan.featured?'primary':'secondary')+'</article>';
+  return '<p class="price">R'+rand.format(amount)+' <small>/ '+period+'</small></p><p class="usd">'+estimate+'</p>';
+}
+function planHeader(plan,index){
+  return '<div class="pricing-head '+(plan.featured?'featured':'')+'"><h3>'+plan.name+'</h3><p class="plan-description">'+plan.description+'</p><div data-price-index="'+index+'" aria-live="polite">'+planPrice(plan)+'</div>'+btn(plan.label,plan.action,plan.featured?'primary':'secondary')+'</div>';
+}
+function cadenceControl(){
+  return '<div class="cadence" role="group" aria-label="Billing frequency">'+['monthly','quarterly'].map(cycle=>'<button type="button" data-action="billing-cycle" data-cycle="'+cycle+'" aria-pressed="'+(cycle===billingCycle)+'">'+(cycle==='monthly'?'Monthly':'Quarterly')+'</button>').join('')+'</div>';
+}
+function planCell(value){
+  return value==='Included'?'<td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td>':'<td>'+value+'</td>';
 }
 function pricingContent(landing=false){
-  const title=landing?sectionHeading('Pricing','Start with one client. Move up when your studio needs more room.'):'<section class="pricing-intro"><h1>Choose your plan</h1><p>Start with one client. Upgrade as your studio grows.</p></section>';
-  return title+'<div class="cadence" role="group" aria-label="Billing frequency">'+['monthly','quarterly'].map(cycle=>'<button type="button" data-action="billing-cycle" data-cycle="'+cycle+'" aria-pressed="'+(cycle===billingCycle)+'">'+(cycle==='monthly'?'Monthly':'Quarterly')+'</button>').join('')+'</div>'+
-    '<div class="plans" aria-live="polite">'+plans.map(planCard).join('')+'</div><p class="muted fx-note">Preview prices in ZAR. Quarterly totals show three months at the current monthly price. USD estimates use the <a href="https://www.investing.com/currencies/usd-zar-historical-data">11 December 2026 reference rate</a>.</p>'+
-    '<div class="compare-scroll" role="region" tabindex="0" aria-label="Compare proposed plans"><table class="detail-table"><thead><tr><th scope="col">Compare proposed plans</th>'+plans.map(plan=>'<th scope="col">'+plan.name+'</th>').join('')+'</tr></thead><tbody>'+planRows.map(([feature,...values])=>'<tr><th scope="row">'+feature+'</th>'+values.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const title=landing?sectionHeading('Pricing','Compare the proposed plans for your studio.'):'<section class="pricing-intro"><h1>Choose your plan</h1><p>Start with one client. Upgrade as your studio grows.</p></section>';
+  return title+'<div class="mobile-plan-cards">'+cadenceControl()+'<div class="plans">'+plans.map(planHeader).join('')+'</div></div>'+
+    '<div class="compare-scroll" role="region" tabindex="0" aria-label="Compare proposed plans"><table class="detail-table"><thead><tr><th scope="col">Compare plans'+cadenceControl()+'</th>'+plans.map((plan,index)=>'<th scope="col"><span class="mobile-compare-label">'+plan.name+'</span>'+planHeader(plan,index)+'</th>').join('')+'</tr></thead>'+
+    planGroups.map(([group,rows])=>'<tbody><tr class="group-row"><th scope="rowgroup" colspan="4">'+group+'</th></tr>'+rows.map(([feature,...values])=>'<tr><th scope="row">'+feature+'</th>'+values.map(planCell).join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div>'+
+    '<p class="muted fx-note">Preview prices in ZAR. Quarterly totals show three months at the monthly price. USD estimates use the <a href="https://www.investing.com/currencies/usd-zar-historical-data">11 December 2026 reference rate</a>.</p>';
 }
 function pricing(){return pricingContent();}
 function readRoute(){
@@ -638,9 +853,13 @@ const actions={
   },
   'billing-cycle':button=>{
     billingCycle=button.dataset.cycle;
-    const holder=button.closest('.cadence');
-    holder.querySelectorAll('button').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.cycle===billingCycle)));
-    holder.nextElementSibling.innerHTML=plans.map(planCard).join('');
+    document.querySelectorAll('[data-cycle]').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.cycle===billingCycle)));
+    document.querySelectorAll('[data-price-index]').forEach(element=>{element.innerHTML=planPrice(plans[Number(element.dataset.priceIndex)]);});
+  },
+  'agent-mode':button=>{
+    agentMode=Number(button.dataset.mode);
+    document.querySelectorAll('[data-mode]').forEach(control=>control.setAttribute('aria-pressed',String(Number(control.dataset.mode)===agentMode)));
+    document.querySelector('#agent-example').innerHTML=agentExample();
   },
   'google-preview':()=>{document.querySelector('#google-status').textContent='Google sign-in will be available when the Supabase project is connected.';},
   'setup-back':()=>setupData.step?moveSetup(setupData.step-1):changeView('landing'),
