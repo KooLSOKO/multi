@@ -8,14 +8,15 @@ Feature target: the documented and observed Designer HQ journey, with a distinct
 - [x] Product overview covering studio tools, client workflow, AI and white-label capabilities.
 - [x] Free, Team and White Label pricing cards with a primary ZAR price and quiet USD estimates. VAT wording appears on proposed paid prices.
 - [x] Public FAQ, footer navigation and entry points to the studio demo and sample room.
-- [ ] Interactive feature tours with representative sample projects, screens and activity.
+- [x] Interactive homepage tour with a rotating sample project preview, scroll-linked client workflow, agent and white-label examples, and plan comparison.
 - [ ] Verified customer proof, proper contact path, privacy, terms, data processing and security pages.
-- [ ] Public sign-in, client sign-in and production signup entry points.
+- [x] Public signup and sign-in demo entry points and sample client-room link.
+- [ ] Supabase-backed account creation, Google OAuth and live client sign-in.
 - [ ] Verify earned pricing claims, VAT status and actual checkout before enabling sales.
 
 ## Authentication and onboarding
 
-- [x] Name a demo studio and enter the project desk with a sample client.
+- [x] Walk through the demo account, optional phone, starting workflow, studio profile, tools and welcome screens, then enter the existing project desk.
 - [ ] Production studio email code, Google sign-in, expiry, retry handling, session management and logout.
 - [ ] Create studio with identity, logo, slug, timezone and default process.
 - [ ] Setup checklist with live completion states.
