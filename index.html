@@ -490,7 +490,9 @@ let demoView = 1;
 let billingCycle = 'monthly';
 let tourObserver;
 let demoTimer;
-let demoPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+let demoPaused=motionPreference.matches;
+let ambientObserver;
 
 function demoVisual(mode){
   const phases = '<div class="demo-phases"><span>Discover</span><span>Strategy</span><span>Design</span><span>Deliver</span></div>';
@@ -508,21 +510,23 @@ function demoButtons(){
 }
 
 const captures=[
-  ['project','Multi studio dashboard for the Ridge Coffee rebrand','28%','49%','76%','33%','Studio'],
-  ['review','Multi client review of Ridge Coffee packaging directions','35%','62%','82%','43%','Ana'],
-  ['handover','Multi brand handover with Ridge Coffee files and colours','50%','72%','75%','69%','Studio']
+  ['project','Multi studio dashboard for the Ridge Coffee rebrand','33%','52%','48%','41%','73%','34%','studio'],
+  ['review','Multi client review of Ridge Coffee packaging directions','35%','63%','57%','39%','83%','45%','ana'],
+  ['handover','Multi brand handover with Ridge Coffee files and colours','51%','76%','66%','51%','83%','77%','studio']
 ];
+const pointerGraphic='<svg viewBox="0 0 25 29" aria-hidden="true" focusable="false"><path d="M4.2 3.5c-.6-.4-1.3 0-1.3.7v20.3c0 .8.9 1.1 1.4.5l5-5.8a2 2 0 0 1 1.5-.7h8.4c.8 0 1.2-1 .6-1.5L4.2 3.5Z" fill="#171717" stroke="#f6f6f6" stroke-width="2.1" stroke-linejoin="round"/></svg>';
 function capturePicture(mode,animated=false){
-  const [file,alt,fromX,fromY,toX,toY,person]=captures[mode];
+  const [file,alt,fromX,fromY,viaX,viaY,toX,toY,person]=captures[mode];
+  const path='--from-x:'+fromX+';--from-y:'+fromY+';--via-x:'+viaX+';--via-y:'+viaY+';--to-x:'+toX+';--to-y:'+toY;
   return '<div class="'+(animated?'hero-capture':'site-capture')+'"><img src="/media/'+file+'.webp" width="1500" height="938" alt="'+alt+'" '+(animated?'fetchpriority="high"':'loading="lazy"')+'>'+
-    (animated?'<span class="capture-pointer" aria-hidden="true" style="--from-x:'+fromX+';--from-y:'+fromY+';--to-x:'+toX+';--to-y:'+toY+'"><i></i><b>'+person+'</b></span>':'')+'</div>';
+    (animated?'<span class="capture-pointer" aria-hidden="true" style="'+path+'">'+pointerGraphic+'</span><span class="capture-avatar" aria-hidden="true" style="'+path+'"><img src="/media/avatar-'+person+'.jpg" alt="" width="24" height="24"></span>':'')+'</div>';
 }
 function demoFrame({interactive=false,title='Fieldwork Studio',mode=0}={}){
   if(interactive) return '<div class="demo-frame" data-paused="'+demoPaused+'"><div class="demo-bar"><strong class="demo-title">Ridge Coffee · Product preview</strong><div class="demo-controls" role="group" aria-label="Product preview">'+demoButtons()+'<button type="button" data-action="demo-pause">'+(demoPaused?'Play':'Pause')+'</button></div></div><div id="hero-demo-panel">'+capturePicture(mode,true)+'</div></div>';
 
   return '<div class="demo-frame"><div class="demo-bar"><strong class="demo-title"><span class="demo-logo" aria-hidden="true"><span class="mark"></span></span>'+escapeText(title)+'</strong>'+
-    (interactive?'<div class="demo-controls" role="group" aria-label="Product preview">'+demoButtons()+'<button type="button" data-action="demo-pause">'+(demoPaused?'Play':'Pause')+'</button></div>':'<span>Workspace preview</span>')+
-    '</div><div class="demo-layout"><div class="demo-side" aria-hidden="true"><b>Workspace</b><span class="selected">Projects</span><span>Schedule</span><span>Reviews</span><span>Client rooms</span></div><div class="demo-main" '+(interactive?'id="hero-demo-panel" aria-live="polite"':'')+'>'+demoVisual(mode)+'</div></div></div>';
+    '<span>Workspace preview</span>'+
+    '</div><div class="demo-layout"><div class="demo-side" aria-hidden="true"><b>Workspace</b><span class="selected">Projects</span><span>Schedule</span><span>Reviews</span><span>Client rooms</span></div><div class="demo-main">'+demoVisual(mode)+'</div></div></div>';
 }
 
 function panel(title,description,visual,span='short',id=''){
@@ -535,12 +539,17 @@ function sectionHeading(title,description){
 
 const heroVerbs = ['plan','review','deliver'];
 const integrationServices=[
-  ['GitHub','github-icon'],['Pinterest','pinterest'],['Slack','slack-icon'],
-  ['Google Drive','google-drive'],['Google Calendar','google-calendar'],['Dropbox','dropbox']
+  ['GitHub','github-icon',30,15],['Pinterest','pinterest',70,15],['Slack','slack-icon',79,50],
+  ['Google Drive','google-drive',70,85],['Google Calendar','google-calendar',30,85],['Dropbox','dropbox',21,50]
 ];
 function integrationsMap(){
-  return '<div class="integration-map" aria-label="Multi connections preview"><div class="integration-core" aria-label="Multi"><span class="mark"></span></div>'+
-    integrationServices.map(([name,file])=>'<div class="integration-node"><img src="/media/'+file+'.svg" alt="" width="20" height="20" loading="lazy">'+name+'</div>').join('')+'</div>';
+  const lines=integrationServices.map(([, ,x,y],index)=>{
+    const trace='M50 50 Q'+(50+(x-50)*.75)+' '+(50+(y-50)*.23)+' '+x+' '+y;
+    return '<path d="'+trace+'"/><path class="signal" pathLength="120" style="--delay:'+(index*1.4).toFixed(1)+'s" d="'+trace+'"/>';
+  }).join('');
+  return '<div class="integration-map" aria-label="Multi connections preview"><svg class="integration-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">'+lines+'</svg>'+
+    '<div class="integration-core" aria-label="Multi"><span class="mark"></span></div>'+
+    integrationServices.map(([name,file,x,y],index)=>'<div class="integration-node" style="left:'+x+'%;top:'+y+'%;--delay:'+(index*1.4).toFixed(1)+'s"><img src="/media/'+file+'.svg" alt="" width="20" height="20" loading="lazy">'+name+'</div>').join('')+'</div>';
 }
 function timelinePreview(){
   const rows=[['Discovery','48%','0%'],['Strategy','49%','16%'],['Design review','55%','36%'],['Delivery','33%','61%']];
@@ -610,7 +619,7 @@ function updateDemo(index){
 }
 function startTourPlayback(){
   clearInterval(demoTimer);
-  if(demoPaused) return;
+  if(demoPaused||motionPreference.matches) return;
   demoTimer=setInterval(()=>{
     const panel=document.querySelector('#hero-demo-panel');
     if(!panel || document.hidden || panel.closest('.demo-frame').matches(':hover,:focus-within')) return;
@@ -618,6 +627,33 @@ function startTourPlayback(){
     if(bounds.bottom>0 && bounds.top<window.innerHeight) updateDemo((demoView+1)%demoViews.length);
   },6500);
 }
+function syncMotion(){
+  const paused=demoPaused || motionPreference.matches;
+  document.body.dataset.motion=paused?'off':'on';
+  const frame=document.querySelector('.demo-frame[data-paused]');
+  if(frame) frame.dataset.paused=String(paused);
+  const control=document.querySelector('[data-action="demo-pause"]');
+  if(control){
+    control.textContent=paused?'Play':'Pause';
+    control.disabled=motionPreference.matches;
+    control.title=motionPreference.matches?'Motion is off in your device preferences.':'';
+    control.setAttribute('aria-label',paused?'Play preview motion':'Pause preview motion');
+  }
+  startTourPlayback();
+}
+function watchAmbient(){
+  ambientObserver?.disconnect();
+  ambientObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries) entry.target.toggleAttribute('data-in-view',entry.isIntersecting);
+  },{rootMargin:'80px 0px'});
+  document.querySelectorAll('.site-opening,.site-section,.site-close,.site-footer,.integration-map').forEach(section=>{
+    section.toggleAttribute('data-ambient',true);
+    ambientObserver.observe(section);
+  });
+}
+motionPreference.addEventListener('change',()=>{
+  if(view==='landing') syncMotion();
+});
 function watchTour(){
   tourObserver?.disconnect();
   tourObserver = new IntersectionObserver(entries=>{
@@ -825,8 +861,8 @@ function render(){
   document.body.dataset.view=view;
   screen.innerHTML=pages[view]();
   document.querySelectorAll('#app-header button').forEach(button=>button.setAttribute('aria-current',String(button.dataset.action===view)));
-  if(view==='landing'){watchTour();startTourPlayback();}
-  else {tourObserver?.disconnect();clearInterval(demoTimer);}
+  if(view==='landing'){watchTour();watchAmbient();syncMotion();}
+  else {tourObserver?.disconnect();ambientObserver?.disconnect();clearInterval(demoTimer);}
 }
 function updateRoute(){
   const next=readRoute();
@@ -885,11 +921,9 @@ const actions={
   white:()=>showPlan('White Label'),
   start:()=>changeView('onboarding'),
   'demo-view':button=>{updateDemo(Number(button.dataset.demo));startTourPlayback();},
-  'demo-pause':button=>{
+  'demo-pause':()=>{
     demoPaused=!demoPaused;
-    button.textContent=demoPaused?'Play':'Pause';
-    button.closest('.demo-frame').dataset.paused=String(demoPaused);
-    startTourPlayback();
+    syncMotion();
   },
   'billing-cycle':button=>{
     billingCycle=button.dataset.cycle;
@@ -926,6 +960,7 @@ document.addEventListener('submit',event=>{if(event.target.id==='setup-form') su
 document.addEventListener('toggle',event=>{if(view==='studio') studioApp.toggle(event);},true);
 document.addEventListener('keydown',event=>{
   if(view!=='studio'||dialog.open) return;
+  if(event.key==='Escape') studioApp.closeMenu();
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
     event.preventDefault();studioApp.handle('search',document.body);
   }

@@ -1,8 +1,8 @@
 const sections = {
-  home:['⌂','Home'],clients:['◇','Clients'],calendar:['▦','Calendar'],tasks:['☷','Tasks'],
-  forms:['▤','Forms'],process:['≋','Process'],finance:['▱','Finance'],
-  documents:['▧','Documents'],library:['▥','Library'],artifacts:['□','Artifacts'],
-  boards:['◫','Boards'],canvas:['#','Canvas'],settings:['⚙','Settings']
+  home:['house','Home'],clients:['users-round','Clients'],calendar:['calendar-days','Calendar'],tasks:['list-todo','Tasks'],
+  forms:['file-question-mark','Forms'],process:['workflow','Process'],finance:['wallet-cards','Finance'],
+  documents:['files','Documents'],library:['library-big','Library'],artifacts:['app-window','Artifacts'],
+  boards:['layout-grid','Boards'],canvas:['panels-top-left','Canvas'],settings:['settings','Settings']
 };
 const workLinks = ['documents','library','artifacts','boards','canvas'];
 const primaryLinks = ['home','clients','calendar','tasks','forms','process','finance'];
@@ -41,7 +41,7 @@ export const canAddClient = state=>activeClients(state).length<limits[state.plan
 export function createStudio({getState,save,edit,escapeText:esc,button,project,home,openRoom,withLatest,selectClient}){
   const state=()=>getState();
   let menu=false,workOpen=false,showArchived=false,filter='All',calendarMode='Week',anchor=today(),formTab='Questions',activeForm=null;
-  const icon = text=>'<span class="studio-glyph" aria-hidden="true">'+text+'</span>';
+  const icon = name=>'<svg class="studio-glyph" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/media/studio-icons.svg#'+name+'"></use></svg>';
   const route = name=>name==='home'?'#studio':'#studio/'+name;
   const section = ()=>{const name=location.hash.split('/')[1]; return Object.hasOwn(sections,name)?name:'home';};
   const nav = names=>names.map(name=>'<a href="'+route(name)+'" '+(section()===name?'aria-current="page"':'')+'>'+icon(sections[name][0])+sections[name][1]+'</a>').join('');
@@ -107,7 +107,7 @@ export function createStudio({getState,save,edit,escapeText:esc,button,project,h
   function homePage(){
     const check=[['Add a client',count()>0,'clients'],['Schedule an event',records('calendar').length>0,'calendar'],['Create a task',records('tasks').length>0,'tasks'],['Save a workflow',records('process').length>0,'process']];
     return '<p class="studio-small">'+dayFormatter.format(today())+'</p><h1>'+esc(state().name)+' workspace</h1><p class="muted">'+esc(limitText())+' · '+state().clients.filter(c=>!c.archived&&c.review?.status==='Awaiting review').length+' reviews waiting</p>'+
-      '<div class="studio-sections"><div>'+project()+'</div><aside class="card"><h2>Getting started</h2><div class="studio-list">'+check.map(([label,done,key])=>'<div class="studio-list-row"><a href="'+route(key)+'">'+label+'</a><span aria-label="'+(done?'Completed':'Incomplete')+'">'+(done?'✓':'○')+'</span></div>').join('')+'</div></aside></div>';
+      '<div class="studio-sections"><div>'+project()+'</div><aside class="card"><h2>Getting started</h2><div class="studio-list">'+check.map(([label,done,key])=>'<div class="studio-list-row"><a href="'+route(key)+'">'+label+'</a><span aria-label="'+(done?'Completed':'Incomplete')+'">'+icon(done?'circle-check':'circle-dashed')+'</span></div>').join('')+'</div></aside></div>';
   }
   function taskPage(){
     const values=records('tasks').filter(task=>filter==='All'||task.status===filter);
@@ -232,6 +232,16 @@ export function createStudio({getState,save,edit,escapeText:esc,button,project,h
     input.addEventListener('input',draw);draw();input.focus();
     result.addEventListener('click',event=>{if(event.target.closest('[data-st-search]'))document.querySelector('#editor').close();});
   }
+  function toggleMenu(){
+    const shell=document.querySelector('.studio-shell');
+    if(!shell) return;
+    menu=!menu;
+    shell.dataset.menu=String(menu);
+    const trigger=shell.querySelector('.studio-header .studio-mobile-nav');
+    trigger.setAttribute('aria-expanded',String(menu));
+    if(menu) shell.querySelector('.studio-side a').focus();
+    else trigger.focus();
+  }
   const handlers={
     'add-client':addClient,
     'archive-client':archive,
@@ -262,7 +272,7 @@ export function createStudio({getState,save,edit,escapeText:esc,button,project,h
     rename:()=>edit('Rename workspace',field('Workspace name','name',undefined,state().name),'Save name',data=>{state().name=data.name;save();}),
     activity:()=>edit('Workspace activity',state().activity.length?'<ul>'+state().activity.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ul>':'<p>No recent studio activity.</p>','Close',()=>{}),
     search:searchDialog,
-    menu:()=>{menu=!menu;const shell=document.querySelector('.studio-shell');shell.dataset.menu=String(menu);shell.querySelector('.studio-mobile-nav').setAttribute('aria-expanded',String(menu));if(menu)shell.querySelector('.studio-side a').focus();},
+    menu:toggleMenu,
     site:home,
     room:openRoom
   };
@@ -272,11 +282,11 @@ export function createStudio({getState,save,edit,escapeText:esc,button,project,h
     const key=section(), [mark,title]=sections[key];
     const mainAction=primary[key]??(collectionInfo[key]?[collectionInfo[key][0],'create-entry']:null);
     const currentPage=pages[key]?pages[key]():collectionPage(key);
-    return '<div class="studio-shell" data-menu="'+menu+'"><aside class="studio-rail" aria-label="Workspace shortcuts"><button data-action="st-site" aria-label="Multi homepage"><span class="mark"></span></button><button data-action="st-add-client" aria-label="Quick add client">+</button><button class="rail-end" data-action="st-activity" aria-label="Workspace activity">'+icon('◷')+'</button></aside>'+
-      '<aside class="studio-side"><div class="side-caption"><strong>'+esc(state().name)+'</strong><button class="studio-icon" data-action="st-search" aria-label="Search workspace">'+icon('⌕')+'</button></div>'+
-      '<nav aria-label="Workspace navigation">'+nav(primaryLinks)+'<details data-st-work '+(workOpen||workLinks.includes(key)?'open':'')+'><summary>'+icon('◫')+'Work</summary><div class="child-links">'+nav(workLinks)+'</div></details></nav>'+
-      '<div class="side-lower"><button class="side-link" data-action="st-room">'+icon('◇')+'Client room preview</button>'+nav(['settings'])+'<a href="#billing">'+icon('▱')+'Plans & usage</a><p class="studio-small" style="margin:9px">'+esc(limitText())+' · Browser preview</p></div></aside>'+
-      '<div class="studio-main"><div class="studio-header"><div><button class="studio-icon studio-mobile-nav" data-action="st-menu" aria-label="Toggle workspace navigation" aria-expanded="'+menu+'">☰</button>'+icon(mark)+'<strong>'+title+'</strong></div><div>'+ (mainAction?action(mainAction[0],mainAction[1],'primary'):'')+'</div></div><div class="studio-body">'+currentPage+'</div></div></div>';
+    return '<div class="studio-shell" data-menu="'+menu+'"><aside class="studio-rail" aria-label="Workspace shortcuts"><button data-action="st-site" aria-label="Multi homepage"><span class="mark"></span></button><button data-action="st-add-client" aria-label="Quick add client">'+icon('plus')+'</button><button class="rail-end" data-action="st-activity" aria-label="Workspace activity">'+icon('timer')+'</button></aside>'+
+      '<aside class="studio-side"><div class="side-caption"><strong>'+esc(state().name)+'</strong><div class="side-actions"><button class="studio-icon" data-action="st-search" aria-label="Search workspace">'+icon('search')+'</button><button class="studio-icon studio-mobile-nav" data-action="st-menu" aria-label="Close workspace menu">'+icon('x')+'</button></div></div>'+
+      '<nav aria-label="Workspace navigation">'+nav(primaryLinks)+'<details data-st-work '+(workOpen||workLinks.includes(key)?'open':'')+'><summary>'+icon('columns-3')+'Work</summary><div class="child-links">'+nav(workLinks)+'</div></details></nav>'+
+      '<div class="side-lower"><button class="side-link" data-action="st-room">'+icon('message-circle')+'Client room preview</button>'+nav(['settings'])+'<a href="#billing">'+icon('credit-card')+'Plans & usage</a><p class="studio-small" style="margin:9px">'+esc(limitText())+' · Browser preview</p></div></aside>'+
+      '<div class="studio-main"><div class="studio-header"><div><button class="studio-icon studio-mobile-nav" data-action="st-menu" aria-label="Toggle workspace navigation" aria-expanded="'+menu+'">'+icon('menu')+'</button>'+icon(mark)+'<strong>'+title+'</strong></div><div>'+ (mainAction?action(mainAction[0],mainAction[1],'primary'):'')+'</div></div><div class="studio-body">'+currentPage+'</div></div></div>';
   }
   function submit(event){
     if(event.target.dataset.stForm!=='response') return;
@@ -290,5 +300,5 @@ export function createStudio({getState,save,edit,escapeText:esc,button,project,h
   function toggle(event){
     if(event.target.hasAttribute('data-st-work')&&event.target.isConnected) workOpen=event.target.open;
   }
-  return {render,submit,toggle,closed(){menu=false;},handle(name,target){handlers[name]?.(target.dataset.id);}};
+  return {render,submit,toggle,closeMenu(){if(menu) toggleMenu();},closed(){menu=false;},handle(name,target){handlers[name]?.(target.dataset.id);}};
 }

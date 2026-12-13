@@ -95,4 +95,4 @@ Feature target: the documented and observed Designer HQ journey, with a distinct
 
 [Designer HQ homepage and pricing](https://designerhq.app/) · [Security](https://designerhq.app/security) · [Terms](https://designerhq.app/terms) · [Data processing](https://designerhq.app/dpa)
 
-Homepage integration marks are sourced from [Gil Barbara’s Logos collection](https://github.com/gilbarbara/logos). Product images depict a fictional sample project.
+Homepage integration marks are sourced from [Gil Barbara’s Logos collection](https://github.com/gilbarbara/logos). Workspace navigation uses [Lucide](https://lucide.dev/) icons. Demo avatar photos are from [Unsplash](https://unsplash.com/). Product images depict a fictional sample project.
