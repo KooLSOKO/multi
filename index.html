@@ -431,19 +431,21 @@ dialog::backdrop{background:#000b}
 .footer-links strong{color:#e3e3e3}
 @media(max-width:600px){.site-footer .footer-links{width:100%;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.integration-node{font-size:10px;padding:5px}.integration-node b{width:17px;height:17px}.board-mini>div>span{padding:5px}.workflow-example article{padding:7px}.timeline-row{grid-template-columns:95px minmax(0,1fr)}}
-</style></head>
+</style>
+<link rel="stylesheet" href="/studio.css"></head>
 <body><header id="public-header"></header><header id="app-header"><div class="logo" aria-label="Multi by Earny"><i aria-hidden="true"><span class="mark"></span></i><span class="word-logo" aria-hidden="true"><span class="mark"></span>ulti</span><small aria-hidden="true">by Earny</small></div><nav class="tabs" aria-label="Primary navigation"><button data-action="landing">Home</button><button data-action="studio">Studio</button><button data-action="room">Client room</button><button data-action="pricing">Pricing</button></nav></header>
 <main id="screen"></main><footer id="app-footer">Multi preview · Use sample data. Workspace changes stay in this browser. <a href="#pricing">Pricing</a> <a href="#client-room">Client demo</a></footer>
 <dialog id="editor" aria-labelledby="dialog-title"><div class="topline"><h2 id="dialog-title"></h2><button class="close" data-action="close" aria-label="Close dialog">×</button></div><form id="form"></form></dialog>
 <script type="module">
+import {createStudio,normalizeStudio} from "./studio.js";
 const key = 'multi-earny-prototype-v1';
 const sample = {name:'Earny',selected:'bloom',clients:[
   {id:'bloom',name:'Bloom & Field',project:'Visual identity',phase:2,review:{title:'Identity direction',description:'Review the typography and colour direction before we prepare the final assets.',status:'Awaiting review',comment:''}},
   {id:'ramp',name:'Ramp Studio',project:'Shopify launch',phase:0,review:null}
 ]};
 function readState(){
-  try { return JSON.parse(localStorage.getItem(key)) || structuredClone(sample); }
-  catch { return structuredClone(sample); }
+  try { return normalizeStudio(JSON.parse(localStorage.getItem(key)) || structuredClone(sample)); }
+  catch { return normalizeStudio(structuredClone(sample)); }
 }
 let state = readState();
 const routes = {landing:'',studio:'studio',room:'client-room',pricing:'billing',onboarding:'start'};
@@ -454,20 +456,37 @@ const dialog = document.querySelector('#editor');
 const form = document.querySelector('#form');
 const steps = ['Discover','Define','Design','Deliver'];
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const current = () => state.clients.find(client=>client.id===state.selected);
+const current = () => state.clients.find(client=>client.id===state.selected&&!client.archived);
+const clientSteps = client=>Array.isArray(client.steps)&&client.steps.length?client.steps:steps;
 const btn = (label,action,style='secondary') => '<button class="'+style+'" data-action="'+action+'">'+label+'</button>';
-function save(){
-  try { localStorage.setItem(key,JSON.stringify(state)); }
-  catch { /* The current browser session still holds unsaved preview data. */ }
+function save(persist=true){
+  if(persist){
+    try { localStorage.setItem(key,JSON.stringify(state)); }
+    catch { /* The preview remains usable in memory. */ }
+  }
   render();
 }
+function withLatest(update){
+  const apply=()=>{
+    try{if(localStorage.getItem(key)) state=readState();}
+    catch{ /* Continue with current in-memory data where storage is unavailable. */ }
+    update();
+  };
+  if(navigator.locks) navigator.locks.request(key,apply);
+  else apply();
+}
+window.addEventListener('storage',event=>{
+  if(event.key!==key) return;
+  state=readState();
+  if(!dialog.open&&['studio','room'].includes(view)) render();
+});
 function hero(label,title,description,action=''){
   return '<section class="hero"><div><div class="label">'+label+'</div><h1>'+title+'</h1><p>'+description+'</p></div>'+action+'</section>';
 }
 const siteBrand = '<a class="site-brand" href="#" aria-label="Multi by Earny home"><span class="logo" aria-hidden="true"><span class="word-logo"><span class="mark"></span>ulti</span><small>by Earny</small></span></a>';
 const signupLink = (label='Start setup') => '<a class="site-button" href="#start">'+label+'</a>';
 const demoViews = ['Project desk','Client room','Brand handover'];
-let demoView = 0;
+let demoView = 1;
 let billingCycle = 'monthly';
 let tourObserver;
 let demoTimer;
@@ -488,7 +507,19 @@ function demoButtons(){
   return demoViews.map((name,index)=>'<button type="button" data-action="demo-view" data-demo="'+index+'" aria-pressed="'+(demoView===index)+'">'+name+'</button>').join('');
 }
 
+const captures=[
+  ['project','Multi studio dashboard for the Ridge Coffee rebrand','28%','49%','76%','33%','Studio'],
+  ['review','Multi client review of Ridge Coffee packaging directions','35%','62%','82%','43%','Ana'],
+  ['handover','Multi brand handover with Ridge Coffee files and colours','50%','72%','75%','69%','Studio']
+];
+function capturePicture(mode,animated=false){
+  const [file,alt,fromX,fromY,toX,toY,person]=captures[mode];
+  return '<div class="'+(animated?'hero-capture':'site-capture')+'"><img src="/media/'+file+'.webp" width="1500" height="938" alt="'+alt+'" '+(animated?'fetchpriority="high"':'loading="lazy"')+'>'+
+    (animated?'<span class="capture-pointer" aria-hidden="true" style="--from-x:'+fromX+';--from-y:'+fromY+';--to-x:'+toX+';--to-y:'+toY+'"><i></i><b>'+person+'</b></span>':'')+'</div>';
+}
 function demoFrame({interactive=false,title='Fieldwork Studio',mode=0}={}){
+  if(interactive) return '<div class="demo-frame" data-paused="'+demoPaused+'"><div class="demo-bar"><strong class="demo-title">Ridge Coffee · Product preview</strong><div class="demo-controls" role="group" aria-label="Product preview">'+demoButtons()+'<button type="button" data-action="demo-pause">'+(demoPaused?'Play':'Pause')+'</button></div></div><div id="hero-demo-panel">'+capturePicture(mode,true)+'</div></div>';
+
   return '<div class="demo-frame"><div class="demo-bar"><strong class="demo-title"><span class="demo-logo" aria-hidden="true"><span class="mark"></span></span>'+escapeText(title)+'</strong>'+
     (interactive?'<div class="demo-controls" role="group" aria-label="Product preview">'+demoButtons()+'<button type="button" data-action="demo-pause">'+(demoPaused?'Play':'Pause')+'</button></div>':'<span>Workspace preview</span>')+
     '</div><div class="demo-layout"><div class="demo-side" aria-hidden="true"><b>Workspace</b><span class="selected">Projects</span><span>Schedule</span><span>Reviews</span><span>Client rooms</span></div><div class="demo-main" '+(interactive?'id="hero-demo-panel" aria-live="polite"':'')+'>'+demoVisual(mode)+'</div></div></div>';
@@ -503,13 +534,13 @@ function sectionHeading(title,description){
 }
 
 const heroVerbs = ['plan','review','deliver'];
-const integrationServices = [
-  ['GitHub','GH','#333'],['Pinterest','P','#a11b30'],['Slack','S','#563451'],
-  ['Google Drive','D','#2d604d'],['Google Calendar','31','#32516f'],['Dropbox','DB','#244d80']
+const integrationServices=[
+  ['GitHub','github-icon'],['Pinterest','pinterest'],['Slack','slack-icon'],
+  ['Google Drive','google-drive'],['Google Calendar','google-calendar'],['Dropbox','dropbox']
 ];
 function integrationsMap(){
   return '<div class="integration-map" aria-label="Multi connections preview"><div class="integration-core" aria-label="Multi"><span class="mark"></span></div>'+
-    integrationServices.map(([name,letter,colour])=>'<div class="integration-node"><b aria-hidden="true" style="--service:'+colour+'">'+letter+'</b>'+name+'</div>').join('')+'</div>';
+    integrationServices.map(([name,file])=>'<div class="integration-node"><img src="/media/'+file+'.svg" alt="" width="20" height="20" loading="lazy">'+name+'</div>').join('')+'</div>';
 }
 function timelinePreview(){
   const rows=[['Discovery','48%','0%'],['Strategy','49%','16%'],['Design review','55%','36%'],['Delivery','33%','61%']];
@@ -518,7 +549,7 @@ function timelinePreview(){
 }
 
 function feedbackPreview(){
-  return '<div class="demo-panel"><strong>Review canvas · Identity directions</strong><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Ana · Forest is the strongest direction for our packaging.</p></div>'+
+  return capturePicture(1)+'<div class="demo-panel"><strong>Review canvas · Identity directions</strong><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Ana · Forest is the strongest direction for our packaging.</p></div>'+
     '<div class="tour-supplement"><div class="demo-panel"><strong>Discovery forms</strong><p class="demo-sub">What should the new identity communicate?</p><div class="demo-row">Ridge Coffee response <span class="demo-chip">Received</span></div></div><div class="demo-panel"><strong>Moodboards</strong><div class="mood-samples"><span>Texture</span><span>Type</span><span>Colour</span></div></div></div>';
 }
 
@@ -529,7 +560,7 @@ function paperworkPreview(){
 }
 
 function handoverPreview(){
-  return '<div class="paper-example"><strong>Ridge Coffee / Brand Hub</strong><span>Logo use, typography and core palette</span><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div></div>'+
+  return capturePicture(2)+'<div class="paper-example"><strong>Ridge Coffee / Brand Hub</strong><span>Logo use, typography and core palette</span><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div></div>'+
     '<div class="tour-supplement"><div class="demo-panel"><strong>File library</strong><div class="demo-row">Wordmarks <span class="demo-chip">SVG</span></div><div class="demo-row">Packaging guide <span class="demo-chip">PDF</span></div></div><div class="demo-panel"><strong>Brand tools</strong><div class="demo-row">Social layout <span class="demo-chip">Template</span></div><div class="demo-row">Export palette <span class="demo-chip">ASE</span></div></div></div>';
 }
 
@@ -575,7 +606,7 @@ function updateDemo(index){
   const verb=document.querySelector('#hero-verb');
   if(verb) verb.textContent=heroVerbs[demoView];
   const panel=document.querySelector('#hero-demo-panel');
-  if(panel) panel.innerHTML='<div class="scene-entry">'+demoVisual(demoView)+'</div>';
+  if(panel) panel.innerHTML=capturePicture(demoView,true);
 }
 function startTourPlayback(){
   clearInterval(demoTimer);
@@ -698,7 +729,7 @@ function submitSetup(event){
   save();
 }
 function stages(client){
-  return '<div class="stages" aria-label="Project phases">'+steps.map((step,index)=>'<div class="stage '+(index<=client.phase?'active':'')+'" '+(index===client.phase?'aria-current="step"':'')+'>'+step+'</div>').join('')+'</div>';
+  return '<div class="stages" aria-label="Project phases">'+clientSteps(client).map((step,index)=>'<div class="stage '+(index<=client.phase?'active':'')+'" '+(index===client.phase?'aria-current="step"':'')+'>'+step+'</div>').join('')+'</div>';
 }
 function review(client,forClient){
   if(!client.review) return '<p class="notice">There’s nothing waiting for review.</p>';
@@ -713,14 +744,14 @@ function reviewHistory(client){
   if(!versions.length) return '';
   return '<details class="notice"><summary>Earlier reviews ('+versions.length+')</summary><ul class="list">'+versions.map(item=>'<li>'+escapeText(item.title)+' · '+item.status+(item.comment?' · '+escapeText(item.comment):'')+'</li>').join('')+'</ul></details>';
 }
-function studio(){
+function studioProject(){
   const client=current();
-  const awaiting=state.clients.filter(item=>item.review?.status==='Awaiting review').length;
-  return '<div class="workspace-shell"><aside class="workspace-nav" aria-label="Workspace navigation"><h2>Workspace</h2><button aria-current="true" data-action="studio">Projects</button><button data-action="room">Client room</button><button data-action="pricing">Billing plans</button></aside><div class="workspace-main">'+hero('Studio workspace',escapeText(state.name)+' studio',state.clients.length+' active projects · '+awaiting+' awaiting review',btn('Add client','new','primary'))+
-  '<div class="grid"><article class="card"><h2>Project desk</h2>'+(client?'<p class="muted">'+escapeText(client.name)+'</p><h3>'+escapeText(client.project)+'</h3>'+stages(client)+
-   '<div class="actions">'+(client.phase<3?btn('Advance phase','advance'):'')+btn(client.review?'Share a new review':'Share a review','review','primary')+btn('Preview client room','room')+'</div>'+review(client,false)+reviewHistory(client):'<p class="muted">Add a client to begin.</p>')+
-  '</article><article class="card"><h2>Clients</h2>'+state.clients.map(item=>'<button class="row" data-action="select" data-client="'+item.id+'" aria-pressed="'+(item.id===state.selected)+'"><span><strong>'+escapeText(item.name)+'</strong><br><span class="muted">'+escapeText(item.project)+'</span></span><span class="pill">'+steps[item.phase]+'</span></button>').join('')+'</article></div></div></div>';
+  if(!client) return '<section class="card"><h2>Project desk</h2><p class="muted">Add a client to create your first project.</p>'+btn('Add a client','st-add-client','primary')+'</section>';
+  return '<section class="card"><div class="topline"><div><p class="studio-small">'+escapeText(client.name)+(client.sample?' · Sample project':'')+'</p><h2>'+escapeText(client.project)+'</h2></div><a class="site-secondary" href="#studio/clients">Clients</a></div>'+stages(client)+
+    '<div class="actions">'+(client.phase<clientSteps(client).length-1?btn('Advance phase','advance'):'')+btn(client.review?'Share a new review':'Share a review','review','primary')+btn('Preview client room','room')+'</div>'+review(client,false)+reviewHistory(client)+'</section>';
 }
+const studioApp=createStudio({getState:()=>state,save,edit:openForm,escapeText,button:btn,project:studioProject,home:()=>changeView('landing'),openRoom:()=>changeView('room'),withLatest,selectClient:id=>{state.selected=id;save();}});
+function studio(){return studioApp.render();}
 function room(){
   const client=current();
   if(!client) return hero('Client room','Your project room','Add a client in the studio to preview their room.',btn('Open studio','studio','primary'));
@@ -781,6 +812,7 @@ function pricingContent(landing=false){
 function pricing(){return pricingContent();}
 function readRoute(){
   const hash=location.hash.slice(1);
+  if(hash.startsWith('studio/')) return 'studio';
   if(hash==='login') return 'onboarding';
   return Object.keys(routes).find(page=>routes[page]===hash)||'landing';
 }
@@ -807,7 +839,7 @@ function updateRoute(){
     }
     return;
   }
-  if(next!==view) renderTo(next);
+  if(next!==view || next==='studio'){if(next==='studio')studioApp.closed();renderTo(next);}
   if(next==='landing' && location.hash){
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
@@ -856,6 +888,7 @@ const actions={
   'demo-pause':button=>{
     demoPaused=!demoPaused;
     button.textContent=demoPaused?'Play':'Pause';
+    button.closest('.demo-frame').dataset.paused=String(demoPaused);
     startTourPlayback();
   },
   'billing-cycle':button=>{
@@ -871,14 +904,7 @@ const actions={
   'google-preview':()=>{document.querySelector('#google-status').textContent='Google sign-in will be available when the Supabase project is connected.';},
   'setup-back':()=>setupData.step?moveSetup(setupData.step-1):changeView('landing'),
   'setup-later':()=>{setupData.tools=[];moveSetup(setupData.step+1);},
-  new:()=>openForm('Add a client',input('Company name','name')+input('Project name','project'),'Create project',data=>{
-    const id=crypto.randomUUID?.() ?? 'client-'+Date.now()+'-'+state.clients.length;
-    state.clients.push({id,name:data.name,project:data.project,phase:0,review:null});
-    state.selected=id;
-    save();
-  }),
-  select:button=>{state.selected=button.dataset.client;save();},
-  advance:()=>{const client=current();if(client && client.phase<3){client.phase+=1;save();}},
+  advance:()=>{const client=current();if(client&&client.phase<clientSteps(client).length-1){client.phase+=1;save();}},
   review:()=>openForm('Share a review',input('Review title','title')+area('What should the client review?','description'),'Share to client room',data=>{
     const client=current();
     if(client.review) (client.reviewHistory ??= []).push(client.review);
@@ -892,15 +918,23 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('button[data-action]');
   if(!button) return;
   const action=button.dataset.action;
-  if(Object.hasOwn(pages,action)) changeView(action);
+  if(action.startsWith('st-')) studioApp.handle(action.slice(3),button);
+  else if(Object.hasOwn(pages,action)) changeView(action);
   else actions[action]?.(button);
 });
-document.addEventListener('submit',event=>{if(event.target.id==='setup-form') submitSetup(event);});
+document.addEventListener('submit',event=>{if(event.target.id==='setup-form') submitSetup(event);else studioApp.submit(event);});
+document.addEventListener('toggle',event=>{if(view==='studio') studioApp.toggle(event);},true);
+document.addEventListener('keydown',event=>{
+  if(view!=='studio'||dialog.open) return;
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+    event.preventDefault();studioApp.handle('search',document.body);
+  }
+});
 form.addEventListener('submit',event=>{
   event.preventDefault();
   const data=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
-  if(Object.values(data).some(value=>!value)){
-    const field=[...form.elements].find(element=>element.name && !data[element.name]);
+  const field=[...form.elements].find(element=>element.name&&element.required&&!data[element.name]);
+  if(field){
     field.value='';
     field.reportValidity();
     return;

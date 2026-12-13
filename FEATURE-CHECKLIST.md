@@ -76,6 +76,16 @@ Feature target: the documented and observed Designer HQ journey, with a distinct
 - [ ] Branded help agent for client-room questions and clear escalation to the studio.
 - [ ] Cross-tenant access checks, audit logs, retention, backups/restore, retries, keyboard/mobile QA and accessible states.
 
+## Browser-local workspace refinement
+
+- [x] Responsive workspace sidebar and icon rail, grouped work navigation, search and activity.
+- [x] Active and archived client views with a plan limit applied on creation and restoration. Sample projects are exempt.
+- [x] Studio tasks, calendar events, process templates, form drafts and local responses.
+- [x] Manual finance entries, reference records and basic canvas notes.
+- [x] Homepage product mockups and local brand logos with reduced-motion support.
+- [ ] Server-side plan entitlement enforcement with real authentication, shared records and a payment provider.
+- [ ] Cloud uploads and sharing, collaborative boards/canvas and live integrations.
+
 ## Benchmark evidence and gaps
 
 - Designer HQ public homepage, price comparison, FAQ, security, terms and data processing pages.
@@ -84,3 +94,5 @@ Feature target: the documented and observed Designer HQ journey, with a distinct
 - Next implementation slice: real tenant and client-room authentication, membership, projects, and versioned reviews across sessions.
 
 [Designer HQ homepage and pricing](https://designerhq.app/) · [Security](https://designerhq.app/security) · [Terms](https://designerhq.app/terms) · [Data processing](https://designerhq.app/dpa)
+
+Homepage integration marks are sourced from [Gil Barbara’s Logos collection](https://github.com/gilbarbara/logos). Product images depict a fictional sample project.
