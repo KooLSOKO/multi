@@ -114,7 +114,7 @@ footer a{display:inline-block;margin-left:10px}
 <body><header><div class="logo" aria-label="Multi by Earny"><i aria-hidden="true"><span class="mark"></span></i><span class="word-logo" aria-hidden="true"><span class="mark"></span>ulti</span><small aria-hidden="true">by Earny</small></div><nav class="tabs" aria-label="Primary navigation"><button data-action="landing">Home</button><button data-action="studio">Studio</button><button data-action="room">Client room</button><button data-action="pricing">Pricing</button></nav></header>
 <main id="screen"></main><footer>Multi preview · Use sample data. Workspace changes stay in this browser. <a href="#pricing">Pricing</a> <a href="#client-room">Client demo</a></footer>
 <dialog id="editor" aria-labelledby="dialog-title"><div class="topline"><h2 id="dialog-title"></h2><button class="close" data-action="close" aria-label="Close dialog">×</button></div><form id="form"></form></dialog>
-<script>
+<script type="module">
 const key = 'multi-earny-prototype-v1';
 const sample = {name:'Earny',selected:'bloom',clients:[
   {id:'bloom',name:'Bloom & Field',project:'Visual identity',phase:2,review:{title:'Identity direction',description:'Review the typography and colour direction before we prepare the final assets.',status:'Awaiting review',comment:''}},
@@ -168,7 +168,7 @@ function review(client,forClient){
     (item.comment?'<p class="feedback"><strong>Client feedback</strong><br>'+escapeText(item.comment)+'</p>':'')+
     (forClient && item.status==='Awaiting review'?'<div class="actions">'+btn('Approve','approve','primary')+btn('Request changes','feedback')+'</div>':'')+'</section>';
 }
-function history(client){
+function reviewHistory(client){
   const versions=client.reviewHistory ?? [];
   if(!versions.length) return '';
   return '<details class="notice"><summary>Earlier reviews ('+versions.length+')</summary><ul class="list">'+versions.map(item=>'<li>'+escapeText(item.title)+' · '+item.status+(item.comment?' · '+escapeText(item.comment):'')+'</li>').join('')+'</ul></details>';
@@ -178,7 +178,7 @@ function studio(){
   const awaiting=state.clients.filter(item=>item.review?.status==='Awaiting review').length;
   return '<div class="workspace-shell"><aside class="workspace-nav" aria-label="Workspace navigation"><h2>Workspace</h2><button aria-current="true" data-action="studio">Projects</button><button data-action="room">Client room</button><button data-action="pricing">Billing plans</button></aside><div class="workspace-main">'+hero('Studio workspace',escapeText(state.name)+' studio',state.clients.length+' active projects · '+awaiting+' awaiting review',btn('Add client','new','primary'))+
   '<div class="grid"><article class="card"><h2>Project desk</h2>'+(client?'<p class="muted">'+escapeText(client.name)+'</p><h3>'+escapeText(client.project)+'</h3>'+stages(client)+
-   '<div class="actions">'+(client.phase<3?btn('Advance phase','advance'):'')+btn(client.review?'Share a new review':'Share a review','review','primary')+btn('Preview client room','room')+'</div>'+review(client,false)+history(client):'<p class="muted">Add a client to begin.</p>')+
+   '<div class="actions">'+(client.phase<3?btn('Advance phase','advance'):'')+btn(client.review?'Share a new review':'Share a review','review','primary')+btn('Preview client room','room')+'</div>'+review(client,false)+reviewHistory(client):'<p class="muted">Add a client to begin.</p>')+
   '</article><article class="card"><h2>Clients</h2>'+state.clients.map(item=>'<button class="row" data-action="select" data-client="'+item.id+'" aria-pressed="'+(item.id===state.selected)+'"><span><strong>'+escapeText(item.name)+'</strong><br><span class="muted">'+escapeText(item.project)+'</span></span><span class="pill">'+steps[item.phase]+'</span></button>').join('')+'</article></div></div></div>';
 }
 function room(){
