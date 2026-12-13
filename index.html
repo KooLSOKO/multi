@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi by Earny</title>
-<meta name="description" content="A shared workspace to run your design studio, review work with clients and deliver the finished brand.">
 <style>
 :root{color-scheme:light;--paper:#f7f4ec;--white:#fffdf8;--ink:#20243a;--muted:#565a6b;--line:#e0dbd0;--accent:#adadff;--peach:#ffc49d;--teal:#18796e}
 *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif} button,input,textarea{font:inherit} button{cursor:pointer;color:inherit} a{color:inherit} button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
@@ -433,14 +432,12 @@ dialog::backdrop{background:#000b}
 @media(max-width:600px){.site-footer .footer-links{width:100%;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.integration-node{font-size:10px;padding:5px}.integration-node b{width:17px;height:17px}.board-mini>div>span{padding:5px}.workflow-example article{padding:7px}.timeline-row{grid-template-columns:95px minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/landing.css"></head>
-<body data-view="landing"><header id="public-header"><div class="ed-wrap ed-header"><a class="site-brand" href="#" aria-label="Multi by Earny home"><span class="logo" aria-hidden="true"><span class="word-logo"><span class="mark"></span>ulti</span><small>by Earny</small></span></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#login">Log in</a><a class="ed-button ed-primary" href="#start">Start for free</a></nav></div></header><header id="app-header"><div class="logo" aria-label="Multi by Earny"><i aria-hidden="true"><span class="mark"></span></i><span class="word-logo" aria-hidden="true"><span class="mark"></span>ulti</span><small aria-hidden="true">by Earny</small></div><nav class="tabs" aria-label="Primary navigation"><button data-action="landing">Home</button><button data-action="studio">Studio</button><button data-action="room">Client room</button><button data-action="pricing">Pricing</button></nav></header>
-<main id="screen"><!-- STATIC_LANDING --></main><footer id="app-footer">Multi preview · Use sample data. Workspace changes stay in this browser. <a href="#pricing">Pricing</a> <a href="#client-room">Client demo</a></footer>
+<link rel="stylesheet" href="/studio.css"></head>
+<body><header id="public-header"></header><header id="app-header"><div class="logo" aria-label="Multi by Earny"><i aria-hidden="true"><span class="mark"></span></i><span class="word-logo" aria-hidden="true"><span class="mark"></span>ulti</span><small aria-hidden="true">by Earny</small></div><nav class="tabs" aria-label="Primary navigation"><button data-action="landing">Home</button><button data-action="studio">Studio</button><button data-action="room">Client room</button><button data-action="pricing">Pricing</button></nav></header>
+<main id="screen"></main><footer id="app-footer">Multi preview · Use sample data. Workspace changes stay in this browser. <a href="#pricing">Pricing</a> <a href="#client-room">Client demo</a></footer>
 <dialog id="editor" aria-labelledby="dialog-title"><div class="topline"><h2 id="dialog-title"></h2><button class="close" data-action="close" aria-label="Close dialog">×</button></div><form id="form"></form></dialog>
 <script type="module">
 import {createStudio,normalizeStudio} from "./studio.js";
-import {createEditorial} from "./landing.js";
-import {getPrice,plans} from "./pricing.mjs";
 const key = 'multi-earny-prototype-v1';
 const sample = {name:'Earny',selected:'bloom',clients:[
   {id:'bloom',name:'Bloom & Field',project:'Visual identity',phase:2,review:{title:'Identity direction',description:'Review the typography and colour direction before we prepare the final assets.',status:'Awaiting review',comment:''}},
@@ -455,8 +452,6 @@ const routes = {landing:'',studio:'studio',room:'client-room',pricing:'billing',
 let view = readRoute();
 let formAction;
 const screen = document.querySelector('#screen');
-const landingRoot = screen.querySelector('#editorial-home');
-const editorial = createEditorial(landingRoot);
 const dialog = document.querySelector('#editor');
 const form = document.querySelector('#form');
 const steps = ['Discover','Define','Design','Deliver'];
@@ -489,7 +484,16 @@ function hero(label,title,description,action=''){
   return '<section class="hero"><div><div class="label">'+label+'</div><h1>'+title+'</h1><p>'+description+'</p></div>'+action+'</section>';
 }
 const siteBrand = '<a class="site-brand" href="#" aria-label="Multi by Earny home"><span class="logo" aria-hidden="true"><span class="word-logo"><span class="mark"></span>ulti</span><small>by Earny</small></span></a>';
+const signupLink = (label='Start setup') => '<a class="site-button" href="#start">'+label+'</a>';
+const demoViews = ['Project desk','Client room','Brand handover'];
+let demoView = 1;
 let billingCycle = 'monthly';
+let tourObserver;
+let demoTimer;
+const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+let demoPaused=motionPreference.matches;
+let ambientObserver;
+
 function demoVisual(mode){
   const phases = '<div class="demo-phases"><span>Discover</span><span>Strategy</span><span>Design</span><span>Deliver</span></div>';
   if(mode===2){
@@ -501,12 +505,189 @@ function demoVisual(mode){
     '<div class="demo-panel"><strong>'+(client?'Your feedback':'Latest activity')+'</strong><p class="demo-note">“The forest palette feels right. Can we see it on the takeaway cup?”</p><p class="demo-sub" style="margin-top:8px">Ana · Ridge Coffee</p></div></div>';
 }
 
-function demoFrame({title='Fieldwork Studio',mode=0}={}){
+function demoButtons(){
+  return demoViews.map((name,index)=>'<button type="button" data-action="demo-view" data-demo="'+index+'" aria-pressed="'+(demoView===index)+'">'+name+'</button>').join('');
+}
+
+const captures=[
+  ['project','Multi studio dashboard for the Ridge Coffee rebrand','33%','52%','48%','41%','73%','34%','studio'],
+  ['review','Multi client review of Ridge Coffee packaging directions','35%','63%','57%','39%','83%','45%','ana'],
+  ['handover','Multi brand handover with Ridge Coffee files and colours','51%','76%','66%','51%','83%','77%','studio']
+];
+const pointerGraphic='<svg viewBox="0 0 25 29" aria-hidden="true" focusable="false"><path d="M4.2 3.5c-.6-.4-1.3 0-1.3.7v20.3c0 .8.9 1.1 1.4.5l5-5.8a2 2 0 0 1 1.5-.7h8.4c.8 0 1.2-1 .6-1.5L4.2 3.5Z" fill="#171717" stroke="#f6f6f6" stroke-width="2.1" stroke-linejoin="round"/></svg>';
+function capturePicture(mode,animated=false){
+  const [file,alt,fromX,fromY,viaX,viaY,toX,toY,person]=captures[mode];
+  const path='--from-x:'+fromX+';--from-y:'+fromY+';--via-x:'+viaX+';--via-y:'+viaY+';--to-x:'+toX+';--to-y:'+toY;
+  return '<div class="'+(animated?'hero-capture':'site-capture')+'"><img src="/media/'+file+'.webp" width="1500" height="938" alt="'+alt+'" '+(animated?'fetchpriority="high"':'loading="lazy"')+'>'+
+    (animated?'<span class="capture-pointer" aria-hidden="true" style="'+path+'">'+pointerGraphic+'</span><span class="capture-avatar" aria-hidden="true" style="'+path+'"><img src="/media/avatar-'+person+'.jpg" alt="" width="24" height="24"></span>':'')+'</div>';
+}
+function demoFrame({interactive=false,title='Fieldwork Studio',mode=0}={}){
+  if(interactive) return '<div class="demo-frame" data-paused="'+demoPaused+'"><div class="demo-bar"><strong class="demo-title">Ridge Coffee · Product preview</strong><div class="demo-controls" role="group" aria-label="Product preview">'+demoButtons()+'<button type="button" data-action="demo-pause">'+(demoPaused?'Play':'Pause')+'</button></div></div><div id="hero-demo-panel">'+capturePicture(mode,true)+'</div></div>';
+
   return '<div class="demo-frame"><div class="demo-bar"><strong class="demo-title"><span class="demo-logo" aria-hidden="true"><span class="mark"></span></span>'+escapeText(title)+'</strong>'+
     '<span>Workspace preview</span>'+
     '</div><div class="demo-layout"><div class="demo-side" aria-hidden="true"><b>Workspace</b><span class="selected">Projects</span><span>Schedule</span><span>Reviews</span><span>Client rooms</span></div><div class="demo-main">'+demoVisual(mode)+'</div></div></div>';
 }
 
+function panel(title,description,visual,span='short',id=''){
+  return '<article class="feature-panel '+span+(id?' tour-scene':'')+'" '+(id?'id="'+id+'"':'')+'><div class="feature-visual">'+visual+'</div><div class="feature-caption"><h3>'+title+'</h3><p>'+description+'</p></div></article>';
+}
+
+function sectionHeading(title,description){
+  return '<div class="site-heading"><h2>'+title+'</h2>'+(description?'<p>'+description+'</p>':'')+'</div>';
+}
+
+const heroVerbs = ['plan','review','deliver'];
+const integrationServices=[
+  ['GitHub','github-icon',30,15],['Pinterest','pinterest',70,15],['Slack','slack-icon',79,50],
+  ['Google Drive','google-drive',70,85],['Google Calendar','google-calendar',30,85],['Dropbox','dropbox',21,50]
+];
+function integrationsMap(){
+  const lines=integrationServices.map(([, ,x,y],index)=>{
+    const trace='M50 50 Q'+(50+(x-50)*.75)+' '+(50+(y-50)*.23)+' '+x+' '+y;
+    return '<path d="'+trace+'"/><path class="signal" pathLength="120" style="--delay:'+(index*1.4).toFixed(1)+'s" d="'+trace+'"/>';
+  }).join('');
+  return '<div class="integration-map" aria-label="Multi connections preview"><svg class="integration-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">'+lines+'</svg>'+
+    '<div class="integration-core" aria-label="Multi"><span class="mark"></span></div>'+
+    integrationServices.map(([name,file,x,y],index)=>'<div class="integration-node" style="left:'+x+'%;top:'+y+'%;--delay:'+(index*1.4).toFixed(1)+'s"><img src="/media/'+file+'.svg" alt="" width="20" height="20" loading="lazy">'+name+'</div>').join('')+'</div>';
+}
+function timelinePreview(){
+  const rows=[['Discovery','48%','0%'],['Strategy','49%','16%'],['Design review','55%','36%'],['Delivery','33%','61%']];
+  return '<div class="demo-columns"><div class="demo-panel"><strong>Project timeline</strong>'+rows.map(([name,length,offset],i)=>'<div class="timeline-row '+(i===2?'active':'')+'"><span>'+name+'</span><div class="time-track" aria-hidden="true"><span style="--length:'+length+';--offset:'+offset+'"></span></div></div>').join('')+'</div>'+
+    '<div class="demo-panel"><strong>Conversation</strong><div class="demo-row">Identity round two <span class="demo-chip">Shared</span></div><p class="demo-note">Ana · Can we see this direction on the takeaway cup?</p><p class="demo-note">Fieldwork · I’ve added it to the next review.</p></div></div>';
+}
+
+function feedbackPreview(){
+  return capturePicture(1)+'<div class="demo-panel"><strong>Review canvas · Identity directions</strong><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Ana · Forest is the strongest direction for our packaging.</p></div>'+
+    '<div class="tour-supplement"><div class="demo-panel"><strong>Discovery forms</strong><p class="demo-sub">What should the new identity communicate?</p><div class="demo-row">Ridge Coffee response <span class="demo-chip">Received</span></div></div><div class="demo-panel"><strong>Moodboards</strong><div class="mood-samples"><span>Texture</span><span>Type</span><span>Colour</span></div></div></div>';
+}
+
+function paperworkPreview(){
+  return '<div class="paper-example"><strong>Ridge Coffee / Brand identity proposal</strong><span>Scope · Schedule · Deliverables</span></div>'+
+    '<div class="tour-supplement"><div class="demo-panel"><strong>Contracts</strong><div class="demo-row">Design agreement <span class="demo-chip">Signed</span></div><p class="demo-sub">Signature record and addenda</p></div>'+
+    '<div class="demo-panel"><strong>Invoices</strong><div class="demo-row">RC-018 · Identity deposit <span class="demo-chip">Paid</span></div><p class="demo-sub">R6,800 · Example</p></div></div>';
+}
+
+function handoverPreview(){
+  return capturePicture(2)+'<div class="paper-example"><strong>Ridge Coffee / Brand Hub</strong><span>Logo use, typography and core palette</span><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div></div>'+
+    '<div class="tour-supplement"><div class="demo-panel"><strong>File library</strong><div class="demo-row">Wordmarks <span class="demo-chip">SVG</span></div><div class="demo-row">Packaging guide <span class="demo-chip">PDF</span></div></div><div class="demo-panel"><strong>Brand tools</strong><div class="demo-row">Social layout <span class="demo-chip">Template</span></div><div class="demo-row">Export palette <span class="demo-chip">ASE</span></div></div></div>';
+}
+
+const tour = [
+  ['timeline','Progress & updates','Share a timeline and give each project its own conversation.',timelinePreview],
+  ['feedback','Feedback & discovery','Collect kickoff answers and discuss design directions next to the work.',feedbackPreview],
+  ['paperwork','Proposals, contracts & invoices','Keep scope, signature history and payment status connected to the project.',paperworkPreview],
+  ['handover','Brand Hub & handover','Give clients one place to find approved files, guidelines and tools.',handoverPreview]
+];
+
+const agentModes=[
+  ['Claude','Summarize the latest review.','get_review_status','Ridge chose the forest palette. The next round needs a takeaway-cup mockup.'],
+  ['ChatGPT','Prepare the kickoff email.','read_studio_skill','Draft ready for review. It covers the kickoff call, the client brief and who owns the first deliverables.'],
+  ['Cursor','Find the approved brand files.','list_brand_assets','The wordmark SVG and packaging PDF are approved for the handover folder.']
+];
+let agentMode=0;
+function agentExample(){
+  const [name,task,tool,result]=agentModes[agentMode];
+  return '<strong>'+name+' · Example session</strong><p class="demo-note">'+task+'</p><div class="demo-row"><code>'+tool+'</code><span class="demo-chip">Read</span></div><p class="demo-note">'+result+'</p>';
+}
+function agentTour(){
+  return '<div class="agent-preview"><div class="agent-examples">'+
+    panel('Project context','An assistant can start from the brief, canvas and feedback.','<div class="demo-panel"><strong>Brand review canvas</strong><div class="mood-samples"><span>Forest</span><span>Cloud</span><span>Clay</span></div><p class="demo-note">Ana · Show Forest on the takeaway cup.</p></div>','')+
+    panel('Artifacts','Keep draft tools and prototypes attached to the project.','<div class="demo-panel"><strong>Project artifacts</strong><div class="demo-row">Packaging preview <span class="demo-chip">Prototype</span></div><div class="demo-row">Launch copy <span class="demo-chip">Draft</span></div></div>','')+
+    panel('Studio skills','Give your team and its assistants a shared way of working.','<div class="demo-panel"><strong>Shared instructions</strong><div class="demo-row">Kickoff email <span class="demo-chip">Studio</span></div><div class="demo-row">Client feedback round <span class="demo-chip">Studio</span></div></div>','')+
+    '</div><aside class="agent-side"><div class="demo-controls" role="group" aria-label="Assistant examples">'+agentModes.map(([name],index)=>'<button type="button" data-action="agent-mode" data-mode="'+index+'" aria-pressed="'+(index===agentMode)+'">'+name+'</button>').join('')+'</div><div class="demo-panel" id="agent-example" aria-live="polite">'+agentExample()+'</div></aside></div>';
+}
+const faq = [
+  ['Who is Multi for?','Independent creative studios and small teams that manage client projects.'],
+  ['What can I try today?','Create a sample project, share a review and switch to the client room to approve it or request changes.'],
+  ['Can I invite a client?','The optional client-room demo uses sample data. Secure invitations are part of the connected workspace release.'],
+  ['Will my team be able to work together?','The proposed plans cover one, three or ten seats. Shared accounts and permissions are part of the connected workspace release.'],
+  ['Can I use my own process?','The demo has a standard four-phase workflow. Reusable, customizable processes are planned.'],
+  ['What does White Label include?','It is the planned tier for your own client-facing domain, brand identity and sending address.'],
+  ['Can I use an AI assistant?','The agent examples illustrate planned MCP workflows for Claude, ChatGPT and Cursor.'],
+  ['Do I need a card to try it?','No card is needed for the demo. Paid plan prices shown here are for comparison.'],
+  ['Where do my changes go?','Demo projects and decisions stay in this browser. Use sample information while trying the preview.']
+];
+
+function updateDemo(index){
+  demoView=index;
+  document.querySelectorAll('[data-demo]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.demo)===demoView)));
+  const verb=document.querySelector('#hero-verb');
+  if(verb) verb.textContent=heroVerbs[demoView];
+  const panel=document.querySelector('#hero-demo-panel');
+  if(panel) panel.innerHTML=capturePicture(demoView,true);
+}
+function startTourPlayback(){
+  clearInterval(demoTimer);
+  if(demoPaused||motionPreference.matches) return;
+  demoTimer=setInterval(()=>{
+    const panel=document.querySelector('#hero-demo-panel');
+    if(!panel || document.hidden || panel.closest('.demo-frame').matches(':hover,:focus-within')) return;
+    const bounds=panel.getBoundingClientRect();
+    if(bounds.bottom>0 && bounds.top<window.innerHeight) updateDemo((demoView+1)%demoViews.length);
+  },6500);
+}
+function syncMotion(){
+  const paused=demoPaused || motionPreference.matches;
+  document.body.dataset.motion=paused?'off':'on';
+  const frame=document.querySelector('.demo-frame[data-paused]');
+  if(frame) frame.dataset.paused=String(paused);
+  const control=document.querySelector('[data-action="demo-pause"]');
+  if(control){
+    control.textContent=paused?'Play':'Pause';
+    control.disabled=motionPreference.matches;
+    control.title=motionPreference.matches?'Motion is off in your device preferences.':'';
+    control.setAttribute('aria-label',paused?'Play preview motion':'Pause preview motion');
+  }
+  startTourPlayback();
+}
+function watchAmbient(){
+  ambientObserver?.disconnect();
+  ambientObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries) entry.target.toggleAttribute('data-in-view',entry.isIntersecting);
+  },{rootMargin:'80px 0px'});
+  document.querySelectorAll('.site-opening,.site-section,.site-close,.site-footer,.integration-map').forEach(section=>{
+    section.toggleAttribute('data-ambient',true);
+    ambientObserver.observe(section);
+  });
+}
+motionPreference.addEventListener('change',()=>{
+  if(view==='landing') syncMotion();
+});
+function watchTour(){
+  tourObserver?.disconnect();
+  tourObserver = new IntersectionObserver(entries=>{
+    const entry=entries.find(item=>item.isIntersecting);
+    if(!entry) return;
+    document.querySelectorAll('.tour-nav a').forEach(link=>link.setAttribute('aria-current',String(link.hash==='#'+entry.target.id)));
+  },{rootMargin:'-20% 0px -55% 0px'});
+  document.querySelectorAll('.tour-scene').forEach(scene=>tourObserver.observe(scene));
+}
+
+function showcase(){
+  return '<section class="site-opening"><div class="site-wrap"><div class="site-intro"><h1>Studios, clients and agents<br><span><span id="hero-verb">'+heroVerbs[demoView]+'</span> in one place.</span></h1><div><p>Multi gives creative studios one place to plan projects, review work with clients and hand over the finished brand.</p><div class="actions">'+signupLink('Start for free')+'<a class="site-secondary" href="#features">Explore the product</a></div></div></div>'+
+    demoFrame({interactive:true,mode:demoView})+'<div class="demo-caption"><span>Sample project · Ridge Coffee</span><a href="#studio">Open interactive studio</a></div><nav class="workflow-links" aria-label="Explore the workflows"><span>Explore Multi</span><a href="#features">Studio tools</a><a href="#client-work">Client workflow</a><a href="#agents">AI agents</a><a href="#pricing">Compare plans</a></nav></div></section>'+
+    '<section class="site-wrap site-section" id="features">'+sectionHeading('The studio, in one place.','Plan projects, run reviews and manage the work your studio does every day.')+
+    '<div class="feature-matrix studio-matrix">'+
+    panel('Tasks','Move the next piece of work forward.','<div class="board-mini"><div><small>To do</small><span>Collect packaging specs</span><span>Schedule the print review</span></div><div><small>In progress</small><span>Refine the wordmark</span><span>Build round two</span></div><div><small>Done</small><span>Confirm discovery notes</span><span>Share kickoff guide</span></div></div>','wide')+
+    panel('Calendar','Keep calls, milestones and deadlines visible.','<div class="calendar-mini"><div><small>Mon</small><span>09:30 Kickoff</span></div><div><small>Wed</small><span>11:00 Design catch-up</span><span>14:00 Planning</span></div><div><small>Fri</small><span>10:00 Client review</span></div></div>')+
+    panel('Connections','See the apps that can work alongside Multi.',integrationsMap())+
+    panel('Process','Give each project a path from brief to delivery.','<div class="workflow-example"><article><strong>Discovery</strong><span>Brief · Proposal · Deposit</span></article><article><strong>Design</strong><span>Moodboard · Concept review</span></article><article><strong>Delivery</strong><span>Brand Hub · Final invoice</span></article></div><div class="demo-row">Send concept review <span class="demo-chip">Client next</span></div>','wide')+
+    panel('Finance','See money received, due and spent.','<div class="workflow-example"><article><strong>R48,500</strong><span>Received</span></article><article><strong>R8,400</strong><span>Open</span></article><article><strong>R13,200</strong><span>Spent</span></article></div><div class="chart-mini" aria-hidden="true">'+[28,42,34,65,57,72,59,89,70,94].map(height=>'<span style="--bar:'+height+'%"></span>').join('')+'</div>','wide')+
+    panel('Team','Give each person the right scope.','<div class="demo-panel"><div class="demo-row">Studio admin <span class="demo-chip">Team & finance</span></div><div class="demo-row">Designer <span class="demo-chip">Project access</span></div></div>')+
+    '</div></section>'+
+    '<section class="site-wrap site-section" id="client-work">'+sectionHeading('A room for every client project.','Share progress, collect feedback and hand over the finished work in one client-facing space.')+
+    '<div class="room-tour"><nav class="tour-nav" aria-label="Client workflow sections">'+tour.map(([id,title],index)=>'<a href="#'+id+'" aria-current="'+(index===0)+'">'+title+'</a>').join('')+'</nav><div class="tour-scenes">'+tour.map(([id,title,description,visual])=>panel(title,description,visual(),'',id)).join('')+'</div></div><p class="demo-caption"><a href="#client-room">Try the sample client room</a></p></section>'+
+    '<section class="site-wrap site-section" id="agents">'+sectionHeading('Bring your agents into the studio.','Example sessions show how planned MCP connections can use project context and studio instructions.')+agentTour()+'</section>'+
+    '<section class="site-wrap site-section">'+sectionHeading('A client experience under your name.','White Label is planned for studios that want to carry their identity through the room, notifications and handover.')+
+    '<div class="feature-matrix">'+panel('Your domain','Give clients an address they recognize.','<div class="demo-panel"><strong>Fieldwork Client Desk</strong><div class="demo-row">portal.fieldwork.example <span class="demo-chip">Example</span></div></div>','third')+
+    panel('Your sender','Put your studio name and address on client updates.','<div class="demo-panel"><strong>Fieldwork Studio</strong><p class="demo-note">Your new concept round is ready.</p></div>','third')+
+    panel('Your studio helper','Give clients a familiar voice for simple project questions.','<div class="demo-panel"><strong>Fieldwork Guide</strong><p class="demo-note">Your next review is ready in the project room.</p></div>','third')+'</div></section>'+
+    '<section class="site-wrap site-section" id="pricing">'+pricingContent(true)+'</section>'+
+    '<section class="site-wrap site-section" id="faq"><div class="site-faq">'+sectionHeading('Questions about Multi?','')+
+    faq.map(([question,answer])=>'<details><summary>'+question+'</summary><p>'+answer+'</p></details>').join('')+'</div></section>'+
+    '<div class="site-wrap"><section class="site-close"><h2>Start with one project.</h2><div class="actions">'+signupLink('Try Multi for free')+'<a class="site-secondary" href="#studio">Open the studio demo</a></div></section><footer class="site-footer"><div>'+siteBrand+'<p>Studio software by Earny.</p></div><div class="footer-links"><nav aria-label="Product links"><strong>Product</strong><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><nav aria-label="Account links"><strong>Account</strong><a href="#login">Log in</a><a href="#start">Get started</a><a href="#client-room">Client demo</a></nav><nav aria-label="Company links"><strong>Company</strong><a href="https://www.earny.co.za/">Earny</a><a href="#faq">About the demo</a></nav></div></footer></div>';
+}
 const setupSteps = ['Account','Contact','Starting point','Studio profile','Tools','Ready'];
 const setupData = {step:0,mode:'start',email:'',country:'+27',phone:'',workflow:'Brand identity',first:'',last:'',studio:'',tools:[]};
 const setupButton = label=>'<button class="site-button" type="submit">'+label+'</button>';
@@ -584,7 +765,7 @@ function submitSetup(event){
   save();
 }
 function stages(client){
-  return '<div class="stages" aria-label="Project phases">'+clientSteps(client).map((step,index)=>'<div class="stage '+(index<=client.phase?'active':'')+'" '+(index===client.phase?'aria-current="step"':'')+'>'+escapeText(step)+'</div>').join('')+'</div>';
+  return '<div class="stages" aria-label="Project phases">'+clientSteps(client).map((step,index)=>'<div class="stage '+(index<=client.phase?'active':'')+'" '+(index===client.phase?'aria-current="step"':'')+'>'+step+'</div>').join('')+'</div>';
 }
 function review(client,forClient){
   if(!client.review) return '<p class="notice">There’s nothing waiting for review.</p>';
@@ -613,6 +794,15 @@ function room(){
   return hero(escapeText(state.name)+' · Client room',escapeText(client.project),'Prepared for '+escapeText(client.name))+
   '<div class="grid"><article class="card"><h2>Project progress</h2>'+stages(client)+review(client,true)+'</article><article class="card"><h2>Handover</h2><p class="muted">Approved brand files and guidelines will appear here when your studio publishes them.</p></article></div>';
 }
+// USD is a dated display estimate. Plan amounts are denominated in ZAR.
+const zarPerUsd = 17.4879;
+const dollars = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',currencyDisplay:'code'});
+const rand = new Intl.NumberFormat('en-US');
+const plans = [
+  {name:'Free',price:0,description:'For your first client project.',action:'start',label:'Try Free',features:['1 seat and 1 active client','1 GB storage','Project phases and a client room','Reviews and basic handover']},
+  {name:'Team',price:399,description:'For studios running several projects.',action:'team',label:'View Team plan',featured:true,features:['3 seats and 10 active clients','25 GB storage','Reusable processes and documents','Studio branding and finance tools']},
+  {name:'White Label',price:1199,description:'For a client experience under your own brand.',action:'white',label:'View White Label plan',features:['10 seats and 40 active clients','100 GB storage','Branded client portal and custom domain','Verified sender address and advanced controls']}
+];
 const planGroups=[
   ['Studio capacity',[
     ['Team members','1','3','10'],['Active clients','1','10','40'],['File storage','1 GB','25 GB','100 GB']
@@ -633,8 +823,11 @@ const planGroups=[
   ]]
 ];
 function planPrice(plan){
-  const {formatted,period,estimate}=getPrice(plan,billingCycle);
-  return '<p class="price">'+formatted+' <small>/ '+period+'</small></p><p class="usd">'+estimate+'</p>';
+  const quarterly=billingCycle==='quarterly';
+  const amount=plan.price*(quarterly?3:1);
+  const period=quarterly?'quarter':'month';
+  const estimate=plan.price?('≈ '+dollars.format(amount/zarPerUsd)+' / '+period+' · VAT included'):'USD 0.00 · No card needed';
+  return '<p class="price">R'+rand.format(amount)+' <small>/ '+period+'</small></p><p class="usd">'+estimate+'</p>';
 }
 function planHeader(plan,index){
   return '<div class="pricing-head '+(plan.featured?'featured':'')+'"><h3>'+plan.name+'</h3><p class="plan-description">'+plan.description+'</p><div data-price-index="'+index+'" aria-live="polite">'+planPrice(plan)+'</div>'+btn(plan.label,plan.action,plan.featured?'primary':'secondary')+'</div>';
@@ -645,8 +838,8 @@ function cadenceControl(){
 function planCell(value){
   return value==='Included'?'<td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td>':'<td>'+value+'</td>';
 }
-function pricingContent(){
-  const title='<section class="pricing-intro"><h1>Choose your plan</h1><p>Start with one client. Upgrade as your studio grows.</p></section>';
+function pricingContent(landing=false){
+  const title=landing?sectionHeading('Pricing','Compare the proposed plans for your studio.'):'<section class="pricing-intro"><h1>Choose your plan</h1><p>Start with one client. Upgrade as your studio grows.</p></section>';
   return title+'<div class="mobile-plan-cards">'+cadenceControl()+'<div class="plans">'+plans.map(planHeader).join('')+'</div></div>'+
     '<div class="compare-scroll" role="region" tabindex="0" aria-label="Compare proposed plans"><table class="detail-table"><thead><tr><th scope="col">Compare plans'+cadenceControl()+'</th>'+plans.map((plan,index)=>'<th scope="col"><span class="mobile-compare-label">'+plan.name+'</span>'+planHeader(plan,index)+'</th>').join('')+'</tr></thead>'+
     planGroups.map(([group,rows])=>'<tbody><tr class="group-row"><th scope="rowgroup" colspan="4">'+group+'</th></tr>'+rows.map(([feature,...values])=>'<tr><th scope="row">'+feature+'</th>'+values.map(planCell).join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div>'+
@@ -662,17 +855,14 @@ function readRoute(){
 function showPlan(name){
   openForm(name,'<p class="muted">This plan is part of the pricing preview. You can try the project and client workflow in the demo.</p>','Try the demo',()=>changeView('studio'));
 }
-const pages={landing:null,studio,room,pricing,onboarding};
+const pages={landing:showcase,studio,room,pricing,onboarding};
+document.querySelector('#public-header').innerHTML=siteBrand+'<nav class="public-nav" aria-label="Main navigation"><a class="feature-link" href="#features">Features</a><a href="#pricing">Pricing</a><a href="#login">Log in</a>'+signupLink('Start for free')+'</nav>';
 function render(){
   document.body.dataset.view=view;
-  if(view==='landing'){
-    if(!landingRoot.isConnected) screen.replaceChildren(landingRoot);
-    editorial.mount();
-  }else{
-    editorial.unmount();
-    screen.innerHTML=pages[view]();
-  }
+  screen.innerHTML=pages[view]();
   document.querySelectorAll('#app-header button').forEach(button=>button.setAttribute('aria-current',String(button.dataset.action===view)));
+  if(view==='landing'){watchTour();watchAmbient();syncMotion();}
+  else {tourObserver?.disconnect();ambientObserver?.disconnect();clearInterval(demoTimer);}
 }
 function updateRoute(){
   const next=readRoute();
@@ -687,9 +877,7 @@ function updateRoute(){
   }
   if(next!==view || next==='studio'){if(next==='studio')studioApp.closed();renderTo(next);}
   if(next==='landing' && location.hash){
-    const anchor=location.hash.slice(1);
-    editorial.openAnchor(anchor);
-    document.getElementById(anchor)?.scrollIntoView();
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
 }
 function renderTo(next){
@@ -732,10 +920,20 @@ const actions={
   team:()=>showPlan('Team'),
   white:()=>showPlan('White Label'),
   start:()=>changeView('onboarding'),
+  'demo-view':button=>{updateDemo(Number(button.dataset.demo));startTourPlayback();},
+  'demo-pause':()=>{
+    demoPaused=!demoPaused;
+    syncMotion();
+  },
   'billing-cycle':button=>{
     billingCycle=button.dataset.cycle;
     document.querySelectorAll('[data-cycle]').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.cycle===billingCycle)));
     document.querySelectorAll('[data-price-index]').forEach(element=>{element.innerHTML=planPrice(plans[Number(element.dataset.priceIndex)]);});
+  },
+  'agent-mode':button=>{
+    agentMode=Number(button.dataset.mode);
+    document.querySelectorAll('[data-mode]').forEach(control=>control.setAttribute('aria-pressed',String(Number(control.dataset.mode)===agentMode)));
+    document.querySelector('#agent-example').innerHTML=agentExample();
   },
   'google-preview':()=>{document.querySelector('#google-status').textContent='Google sign-in will be available when the Supabase project is connected.';},
   'setup-back':()=>setupData.step?moveSetup(setupData.step-1):changeView('landing'),
